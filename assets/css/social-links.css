@@ -1,0 +1,74 @@
+.aradz-social-links {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+}
+
+.aradz-social-links--align-left { justify-content: flex-start; }
+.aradz-social-links--align-center { justify-content: center; }
+.aradz-social-links--align-right { justify-content: flex-end; }
+
+.aradz-social-links__link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 9px;
+	width: 42px;
+	height: 42px;
+	border: 1px solid rgba( 139, 58, 43, .2 );
+	border-radius: 999px;
+	background: rgba( 255, 255, 255, .72 );
+	color: #8b3a2b;
+	font-size: 17px;
+	text-decoration: none;
+	transition: color .2s ease, background-color .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+.aradz-social-links__link:hover,
+.aradz-social-links__link:focus-visible {
+	transform: translateY( -2px );
+	border-color: #8b3a2b;
+	background: #8b3a2b;
+	color: #fff;
+}
+
+.aradz-social-links__link:focus-visible {
+	outline: 2px solid #8b3a2b;
+	outline-offset: 3px;
+}
+
+.aradz-social-links--size-small { gap: 8px; }
+.aradz-social-links--size-small .aradz-social-links__link { width: 34px; height: 34px; font-size: 14px; }
+.aradz-social-links--size-large { gap: 14px; }
+.aradz-social-links--size-large .aradz-social-links__link { width: 50px; height: 50px; font-size: 20px; }
+.aradz-social-links--with-labels .aradz-social-links__link { width: auto; padding: 0 14px; font-size: 14px; }
+
+.aradz-social-links--hero {
+	margin-top: 20px;
+}
+
+.aradz-social-links--footer .aradz-social-links__link {
+	border-color: rgba( 148, 163, 184, .35 );
+	background: transparent;
+	color: #cbd5e1;
+}
+
+.aradz-social-links--footer { margin-top: 24px; }
+
+.aradz-social-links--footer .aradz-social-links__link:hover,
+.aradz-social-links--footer .aradz-social-links__link:focus-visible {
+	border-color: #8b3a2b;
+	background: #8b3a2b;
+	color: #fff;
+}
+
+@media ( min-width: 1024px ) {
+	.aradz-social-links--hero { justify-content: flex-start; }
+}
+
+@media ( prefers-reduced-motion: reduce ) {
+	.aradz-social-links__link { transition: none; }
+	.aradz-social-links__link:hover,
+	.aradz-social-links__link:focus-visible { transform: none; }
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.0/theme.json",
+  "version": 2,
+  "settings": {
+    "layout": { "contentSize": "800px", "wideSize": "1500px" },
+    "color": {
+      "custom": false,
+      "palette": [
+        { "slug": "brand-red", "name": "Brand Red", "color": "#8b3a2b" },
+        { "slug": "brand-darkred", "name": "Brand Dark Red", "color": "#6b2b1f" },
+        { "slug": "brand-mahogany", "name": "Brand Mahogany", "color": "#2b1410" },
+        { "slug": "brand-cream", "name": "Brand Cream", "color": "#fdfbf7" },
+        { "slug": "brand-sand", "name": "Brand Sand", "color": "#f2e8dc" },
+        { "slug": "brand-green", "name": "Brand Green", "color": "#2d6a4f" },
+        { "slug": "brand-lightgreen", "name": "Brand Light Green", "color": "#52b788" }
+      ]
+    }
+  }
+}

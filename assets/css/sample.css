@@ -1,0 +1,37 @@
+body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        h1, h2, h3, .font-serif-custom { font-family: 'Playfair Display', serif; }
+        .modal-active { overflow: hidden; }
+
+/* Keep the sticky site header below WordPress's fixed admin toolbar. */
+body.admin-bar header.sticky { top: 32px; }
+
+@media screen and (min-width: 601px) and (max-width: 782px) {
+    body.admin-bar header.sticky { top: 46px; }
+}
+
+/* On phones, WordPress's admin toolbar scrolls away instead of staying fixed. */
+@media screen and (max-width: 600px) {
+    body.admin-bar header.sticky { top: 0; }
+}
+
+.wp-block-paragraph.aradz-about-cta {
+	width: min( 1140px, calc( 100% - 48px ) );
+	margin: 28px auto 72px;
+	padding: 18px 26px;
+	border-left: 4px solid #14824e;
+	background: #f3f3f2;
+	color: #344054;
+	font-family: 'Plus Jakarta Sans', sans-serif;
+	font-size: clamp( 15px, 1.4vw, 18px );
+	font-style: italic;
+	font-weight: 500;
+	line-height: 1.8;
+}
+
+@media ( max-width: 640px ) {
+	.wp-block-paragraph.aradz-about-cta {
+		width: calc( 100% - 32px );
+		margin: 18px auto 52px;
+		padding: 16px 18px;
+	}
+}

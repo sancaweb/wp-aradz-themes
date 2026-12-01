@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PT Garuda Agri Indonesia | Spices, Coffee & Coconut Products Exporter</title>
+    <meta name="description" content="PT Garuda Agri Indonesia - Leading Indonesian exporter of premium spices, green coffee beans, and coconut oil products.">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            red: '#8b3a2b',
+                            darkred: '#6b2b1f',
+                            mahogany: '#2b1410',
+                            cream: '#fdfbf7',
+                            sand: '#f2e8dc',
+                            green: '#2d6a4f',
+                            lightgreen: '#52b788'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        h1, h2, h3, .font-serif-custom { font-family: 'Playfair Display', serif; }
+        .modal-active { overflow: hidden; }
+    </style>
+</head>
+<body class="bg-brand-cream text-slate-800 antialiased selection:bg-brand-red selection:text-white">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-brand-mahogany text-amber-100/90 text-xs py-2 px-4 border-b border-amber-900/40">
+        <div class="max-w-[1500px] mx-auto flex flex-col md:flex-row justify-between items-center gap-2">
+            <div class="flex items-center gap-4">
+                <span><i class="fa-solid fa-earth-americas text-brand-lightgreen mr-1.5"></i> Direct Export Sourcing & Global Delivery</span>
+                <span class="hidden lg:inline text-amber-900">•</span>
+                <span class="hidden lg:inline"><i class="fa-solid fa-certificate text-amber-400 mr-1.5"></i> Phytosanitary & Halal Certified</span>
+            </div>
+            <div class="flex items-center gap-6">
+                <a href="mailto:sales@garudaagriindonesia.id" class="hover:text-white transition"><i class="fa-solid fa-envelope mr-1 text-brand-red"></i> sales@garudaagriindonesia.id</a>
+                <a href="https://wa.me/6281400423432" target="_blank" class="hover:text-white transition"><i class="fa-brands fa-whatsapp mr-1 text-emerald-400"></i> +62 814-0042-3432</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation Header -->
+    <header class="sticky top-0 z-40 bg-brand-cream/95 backdrop-blur-md border-b border-brand-sand shadow-sm">
+        <div class="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo & Brand Title -->
+                <a href="#" class="flex items-center gap-4 group">
+                    <div class="w-12 h-12 flex-shrink-0">
+                        <!-- SVG Logo: Red Eagle & Green Leaf -->
+                        <svg viewBox="0 0 500 500" class="w-full h-full drop-shadow-sm">
+                            <path d="M135 70 C165 140 215 190 295 195 C255 170 235 135 230 110 C270 125 305 130 325 155 C310 140 300 120 295 95 C335 120 370 145 375 190 C360 175 345 165 330 160 C370 185 395 225 385 275 C365 240 335 220 295 210 C345 245 355 300 325 345 C295 390 235 410 175 380 C235 375 275 345 285 300 C255 330 205 335 160 300 C210 295 245 275 255 235 C215 255 170 245 140 215 C180 210 210 195 225 165 C175 180 135 155 110 115 Z" fill="#8B3A2B" />
+                            <circle cx="340" cy="165" r="7" fill="#FFFFFF"/>
+                            <path d="M190 350 C240 350 330 380 370 310 C380 350 360 390 310 420 C250 450 170 430 140 370 C170 390 220 400 270 385 C220 385 180 365 190 350 Z" fill="#2D6A4F" />
+                            <path d="M330 260 C370 240 400 270 380 310 C360 290 340 280 330 260 Z" fill="#52B788" />
+                            <path d="M300 290 C340 280 370 310 350 340 C330 320 315 310 300 290 Z" fill="#52B788" />
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-extrabold text-xl sm:text-2xl tracking-tight text-slate-900 group-hover:text-brand-red transition">PT GARUDA AGRI INDONESIA</span>
+                        <span class="text-[10px] tracking-widest uppercase font-bold text-brand-red">International Agricultural Exporter</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-8 font-semibold text-slate-700 text-sm">
+                    <a href="#home" class="hover:text-brand-red transition py-2 border-b-2 border-brand-red">Home</a>
+                    <a href="#about" class="hover:text-brand-red transition py-2 border-b-2 border-transparent hover:border-brand-red">About Us</a>
+
+                    <!-- Products Dropdown -->
+                    <div class="relative group py-2">
+                        <a href="#products" class="flex items-center gap-1.5 hover:text-brand-red transition">
+                            Products <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-hover:rotate-180 transition-transform"></i>
+                        </a>
+                        <div class="absolute top-full left-0 w-64 bg-white shadow-xl rounded-xl border border-slate-100 p-2 hidden group-hover:block transition-all">
+                            <a href="#products" onclick="filterCategory('spices')" class="flex items-center gap-3 p-2.5 rounded-lg hover:bg-brand-cream hover:text-brand-red transition">
+                                <i class="fa-solid fa-pepper-hot text-brand-red w-5"></i>
+                                <div>
+                                    <div class="font-bold text-sm">Premium Spices</div>
+                                    <div class="text-xs text-slate-400 font-normal">Cloves, Peppers, Nutmeg & more</div>
+                                </div>
+                            </a>
+                            <a href="#products" onclick="filterCategory('coffee')" class="flex items-center gap-3 p-2.5 rounded-lg hover:bg-brand-cream hover:text-brand-red transition">
+                                <i class="fa-solid fa-mug-hot text-amber-800 w-5"></i>
+                                <div>
+                                    <div class="font-bold text-sm">Green Coffee Beans</div>
+                                    <div class="text-xs text-slate-400 font-normal">Sumatra Gayo, Toraja, Robusta</div>
+                                </div>
+                            </a>
+                            <a href="#products" onclick="filterCategory('coconut')" class="flex items-center gap-3 p-2.5 rounded-lg hover:bg-brand-cream hover:text-brand-red transition">
+                                <i class="fa-solid fa-oil-can text-emerald-700 w-5"></i>
+                                <div>
+                                    <div class="font-bold text-sm">Coconut Derivatives</div>
+                                    <div class="text-xs text-slate-400 font-normal">VCO, RBD Oil, CNO, Charcoal</div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <a href="#specs" class="hover:text-brand-red transition py-2 border-b-2 border-transparent hover:border-brand-red">Specifications</a>
+                    <a href="#contact" class="hover:text-brand-red transition py-2 border-b-2 border-transparent hover:border-brand-red">Global Offices</a>
+                </nav>
+
+                <!-- Action Button -->
+                <div class="hidden sm:flex items-center gap-4">
+                    <a href="#rfq" class="bg-brand-red hover:bg-brand-darkred text-white text-sm font-bold px-5 py-2.5 rounded-lg shadow-md hover:shadow-lg transition flex items-center gap-2">
+                        <i class="fa-solid fa-paper-plane"></i> Request Quote
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative bg-gradient-to-b from-brand-sand/50 via-brand-cream to-brand-cream py-16 lg:py-24 border-b border-brand-sand/60">
+        <div class="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+                <!-- Left Hero Content -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-red/10 border border-brand-red/20 text-brand-red text-xs font-bold uppercase tracking-wider">
+                        <i class="fa-solid fa-award"></i> Direct Origin Agricultural Exporter
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-tight">
+                        Indonesian Premium <span class="text-brand-red">Spices</span>, Green <span class="text-amber-800">Coffee</span> & <span class="text-emerald-800">Coconut</span> Derivatives
+                    </h1>
+                    <p class="text-lg text-slate-600 font-normal max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        <strong>PT Garuda Agri Indonesia</strong> supplies high-grade agricultural commodities directly from Indonesian farmer networks to global industrial buyers, food processors, and commodity traders worldwide.
+                    </p>
+
+                    <!-- Trust Stats -->
+                    <div class="grid grid-cols-3 gap-4 pt-4 border-t border-brand-sand max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <div class="text-2xl lg:text-3xl font-black text-brand-red">100%</div>
+                            <div class="text-xs text-slate-500 font-medium">Direct Sourcing</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl lg:text-3xl font-black text-brand-red">Grade A</div>
+                            <div class="text-xs text-slate-500 font-medium">Export Quality</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl lg:text-3xl font-black text-brand-red">FCL / LCL</div>
+                            <div class="text-xs text-slate-500 font-medium">Global Shipping</div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#products" class="w-full sm:w-auto bg-brand-red hover:bg-brand-darkred text-white text-base font-bold px-8 py-3.5 rounded-xl shadow-lg transition text-center">
+                            Explore Product Catalog
+                        </a>
+                        <a href="https://wa.me/6281400423432" target="_blank" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white text-base font-bold px-6 py-3.5 rounded-xl shadow-lg transition flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-lg"></i> Instant WhatsApp Sales
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Hero Visual Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white p-6 sm:p-8 rounded-3xl shadow-xl border border-brand-sand/80 relative">
+                        <div class="absolute -top-4 -right-4 bg-amber-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow">
+                            Export Ready
+                        </div>
+                        <div class="text-center pb-6 border-b border-slate-100">
+                            <div class="w-20 h-20 mx-auto mb-3">
+                                <svg viewBox="0 0 500 500" class="w-full h-full">
+                                    <path d="M135 70 C165 140 215 190 295 195 C255 170 235 135 230 110 C270 125 305 130 325 155 C310 140 300 120 295 95 C335 120 370 145 375 190 C360 175 345 165 330 160 C370 185 395 225 385 275 C365 240 335 220 295 210 C345 245 355 300 325 345 C295 390 235 410 175 380 C235 375 275 345 285 300 C255 330 205 335 160 300 C210 295 245 275 255 235 C215 255 170 245 140 215 C180 210 210 195 225 165 C175 180 135 155 110 115 Z" fill="#8B3A2B" />
+                                    <circle cx="340" cy="165" r="7" fill="#FFFFFF"/>
+                                    <path d="M190 350 C240 350 330 380 370 310 C380 350 360 390 310 420 C250 450 170 430 140 370 C170 390 220 400 270 385 C220 385 180 365 190 350 Z" fill="#2D6A4F" />
+                                    <path d="M330 260 C370 240 400 270 380 310 C360 290 340 280 330 260 Z" fill="#52B788" />
+                                    <path d="M300 290 C340 280 370 310 350 340 C330 320 315 310 300 290 Z" fill="#52B788" />
+                                </svg>
+                            </div>
+                            <h3 class="font-bold text-xl text-slate-900">PT GARUDA AGRI INDONESIA</h3>
+                            <p class="text-xs text-slate-500 mt-1">Jakarta Head Office & Singapore Trading Hub</p>
+                        </div>
+
+                        <div class="space-y-4 pt-6 text-sm">
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-box-archive text-brand-red mt-1"></i>
+                                <div>
+                                    <span class="font-bold text-slate-800">Bulk & OEM Packaging:</span>
+                                    <p class="text-slate-500 text-xs">Jute bags with GrainPro, Flexitanks, Steel Drums, IBC Totes</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-ship text-brand-red mt-1"></i>
+                                <div>
+                                    <span class="font-bold text-slate-800">Port of Loading:</span>
+                                    <p class="text-slate-500 text-xs">Tanjung Priok, Jakarta (FOB, CFR, CIF terms)</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <i class="fa-solid fa-file-contract text-brand-red mt-1"></i>
+                                <div>
+                                    <span class="font-bold text-slate-800">Export Documentation:</span>
+                                    <p class="text-slate-500 text-xs">COA, Phytosanitary Certificate, Bill of Lading, Fumigation</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-600">
+                            <span><i class="fa-solid fa-check text-emerald-600 mr-1"></i> Sample Requests Available</span>
+                            <a href="#rfq" class="text-brand-red font-bold hover:underline">Get Specs &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Product Section -->
+    <section id="products" class="py-20 bg-brand-cream">
+        <div class="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="text-brand-red text-xs font-bold uppercase tracking-widest">Agricultural Export Catalog</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">Our Product Portfolio</h2>
+                    <p class="text-slate-600 text-sm mt-2 max-w-xl">Browse our export-ready products across Spices, Coffee Beans, and Coconut derivatives. Click any item to view technical specifications.</p>
+                </div>
+
+                <!-- Live Search & Filter Bar -->
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <div class="relative">
+                        <input type="text" id="searchInput" onkeyup="filterProducts()" placeholder="Search spices, coffee, oils..." class="pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-brand-red w-full sm:w-64 bg-white shadow-sm">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-slate-400 text-sm"></i>
+                    </div>
+                    <div class="flex bg-white p-1 rounded-xl border border-slate-200 shadow-sm">
+                        <button onclick="filterCategory('all')" class="cat-btn active px-4 py-1.5 rounded-lg text-xs font-bold transition bg-brand-red text-white" data-cat="all">All</button>
+                        <button onclick="filterCategory('spices')" class="cat-btn px-4 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-brand-red" data-cat="spices">Spices</button>
+                        <button onclick="filterCategory('coffee')" class="cat-btn px-4 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-brand-red" data-cat="coffee">Coffee</button>
+                        <button onclick="filterCategory('coconut')" class="cat-btn px-4 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 hover:text-brand-red" data-cat="coconut">Coconut</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Grid -->
+            <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+
+                <!-- Spice 1: Cloves -->
+                <div class="product-card bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition overflow-hidden group" data-category="spices" data-name="cloves cengkeh">
+                    <div class="h-48 bg-slate-100 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=600&q=80" alt="Cloves" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 bg-brand-red text-white text-[10px] font-bold px-2.5 py-1 rounded-md">Spice #1</span>
+                    </div>
+                    <div class="p-5">
+                        <span class="text-xs text-brand-red font-bold">Premium Spice</span>
+                        <h3 class="text-xl font-bold text-slate-900 mt-1">Cloves (Cengkeh)</h3>
+                        <p class="text-slate-500 text-xs mt-1">Grade Lalpari / AB6 whole cloves with high eugenol content.</p>
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-xs font-semibold text-slate-600">Origin: Maluku / Java</span>
+                            <button onclick="openModal('cloves')" class="text-xs font-bold text-brand-red hover:underline flex items-center gap-1">View Specs &rarr;</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Spice 2: White Pepper -->
+                <div class="product-card bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition overflow-hidden group" data-category="spices" data-name="white pepper lada putih">
+                    <div class="h-48 bg-slate-100 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1599940824399-b87987ceb72a?auto=format&fit=crop&w=600&q=80" alt="White Pepper" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 bg-brand-red text-white text-[10px] font-bold px-2.5 py-1 rounded-md">Spice #2</span>
+                    </div>
+                    <div class="p-5">
+                        <span class="text-xs text-brand-red font-bold">Premium Spice</span>
+                        <h3 class="text-xl font-bold text-slate-900 mt-1">White Pepper</h3>
+                        <p class="text-slate-500 text-xs mt-1">Muntok double-washed white pepper with smooth, clean heat.</p>
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-xs font-semibold text-slate-600">Origin: Bangka Belitung</span>
+                            <button onclick="openModal('white-pepper')" class="text-xs font-bold text-brand-red hover:underline flex items-center gap-1">View Specs &rarr;</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Spice 3: Black Pepper -->
+                <div class="product-card bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition overflow-hidden group" data-category="spices" data-name="black pepper lada hitam">
+                    <div class="h-48 bg-slate-100 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1509358271058-acd02cc93858?auto=format&fit=crop&w=600&q=80" alt="Black Pepper" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 bg-brand-red text-white text-[10px] font-bold px-2.5 py-1 rounded-md">Spice #3</span>
+                    </div>
+                    <div class="p-5">
+                        <span class="text-xs text-brand-red font-bold">Premium Spice</span>
+                        <h3 class="text-xl font-bold text-slate-900 mt-1">Black Pepper</h3>
+                        <p class="text-slate-500 text-xs mt-1">Lampung bold black pepper with strong pungency and density.</p>
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-xs font-semibold text-slate-600">Origin: Lampung, Sumatra</span>
+                            <button onclick="openModal('black-pepper')" class="text-xs font-bold text-brand-red hover:underline flex items-center gap-1">View Specs &rarr;</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Spice 4: Nutmeg -->
+                <div class="product-card bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition overflow-hidden group" data-category="spices" data-name="nutmeg pala">
+                    <div class="h-48 bg-slate-100 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=600&q=80" alt="Nutmeg" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 bg-brand-red text-white text-[10px] font-bold px-2.5 py-1 rounded-md">Spice #4</span>
+                    </div>
+                    <div class="p-5">
+                        <span class="text-xs text-brand-red font-bold">Premium Spice</span>
+                        <h3 class="text-xl font-bold text-slate-900 mt-1">Nutmeg (Pala)</h3>
+                        <p class="text-slate-500 text-xs mt-1">Banda whole nutmeg ABCD grade, cleaned and dried.</p>
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-xs font-semibold text-slate-600">Origin: Maluku / North Sulawesi</span>
+                            <button onclick="openModal('nutmeg')" class="text-xs font-bold text-brand-red hover:underline flex items-center gap-1">View Specs &rarr;</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Spice 5: Mace -->
+                <div class="product-card bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition overflow-hidden group" data-category="spices" data-name="mace fuli pala">
+                    <div class="h-48 bg-slate-100 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1608686207856-001b95cf60ca?auto=format&fit=crop&w=600&q=80" alt="Mace" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 bg-brand-red text-white text-[10px] font-bold px-2.5 py-1 rounded-md">Spice #5</span>
+                    </div>
+                    <div class="p-5">
+                        <span class="text-xs text-brand-red font-bold">Premium Spice</span>
+                        <h3 class="text-xl font-bold text-slate-900 mt-1">Mace (Fuli)</h3>
+                        <p class="text-slate-500 text-xs mt-1">Whole red/yellow mace blades with rich essential aromatic oils.</p>
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-xs font-semibold text-slate-600">Origin: Banda Islands</span>
+                            <button onclick="openModal('mace')" class="text-xs font-bold text-brand-red hover:underline flex items-center gap-1">View Specs &rarr;</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Spice 6: Cardamom -->
+                <div class="product-card bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition overflow-hidden group" data-category="spices" data-name="cardamom kapulaga">
+                    <div class="h-48 bg-slate-100 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1541544741938-0af808871cc0?auto=format&fit=crop&w=600&q=80" alt="Cardamom" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 bg-brand-red text-white text-[10px] font-bold px-2.5 py-1 rounded-md">Spice #6</span>
+                    </div>
+                    <div class="p-5">
+                        <span class="text-xs text-brand-red font-bold">Premium Spice</span>
+                        <h3 class="text-xl font-bold text-slate-900 mt-1">Cardamom (Kapulaga)</h3>
+                        <p class="text-slate-500 text-xs mt-1">Java white & green cardamom pods with intense citrusy fragrance.</p>
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-xs font-semibold text-slate-600">Origin: West & Central Java</span>
+                            <button onclick="openModal('cardamom')" class="text-xs font-bold text-brand-red hover:underline flex items-center gap-1">View Specs &rarr;</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Spice 7: Cinnamon -->
+                <div class="product-card bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition overflow-hidden group" data-category="spices" data-name="cinnamon kayu manis cassia">
+                    <div class="h-48 bg-slate-100 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1514733670139-4d87a1941d55?auto=format&fit=crop&w=600&q=80" alt="Cinnamon" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 bg-brand-red text-white text-[10px] font-bold px-2.5 py-1 rounded-md">Spice #7</span>
+                    </div>
+                    <div class="p-5">
+                        <span class="text-xs text-brand-red font-bold">Premium Spice</span>
+                        <h3 class="text-xl font-bold text-slate-900 mt-1">Cinnamon (Kayu Manis)</h3>
+                        <p class="text-slate-500 text-xs mt-1">Korintje Cassia AA rolls and broken grades with sweet aroma.</p>
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-xs font-semibold text-slate-600">Origin: Kerinci, Sumatra</span>
+                            <button onclick="openModal('cinnamon')" class="text-xs font-bold text-brand-red hover:underline flex items-center gap-1">View Specs &rarr;</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Spice 8: Turmeric -->
+                <div class="product-card bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition overflow-hidden group" data-category="spices" data-name="turmeric kunyit">
+                    <div class="h-48 bg-slate-100 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=600&q=80" alt="Turmeric" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 bg-brand-red text-white text-[10px] font-bold px-2.5 py-1 rounded-md">Spice #8</span>
+                    </div>
+                    <div class="p-5">
+                        <span class="text-xs text-brand-red font-bold">Premium Spice</span>
+                        <h3 class="text-xl font-bold text-slate-900 mt-1">Turmeric (Kunyit)</h3>
+                        <p class="text-slate-500 text-xs mt-1">Dried turmeric fingers and sliced chips with high curcumin.</p>
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-xs font-semibold text-slate-600">Origin: Central & East Java</span>
+                            <button onclick="openModal('turmeric')" class="text-xs font-bold text-brand-red hover:underline flex items-center gap-1">View Specs &rarr;</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Spice 9: Ginger -->
+                <div class="product-card bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition overflow-hidden group" data-category="spices" data-name="ginger jahe">
+                    <div class="h-48 bg-slate-100 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=600&q=80" alt="Ginger" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 bg-brand-red text-white text-[10px] font-bold px-2.5 py-1 rounded-md">Spice #9</span>
+                    </div>
+                    <div class="p-5">
+                        <span class="text-xs text-brand-red font-bold">Premium Spice</span>
+                        <h3 class="text-xl font-bold text-slate-900 mt-1">Ginger (Jahe)</h3>
+                        <p class="text-slate-500 text-xs mt-1">Elephant ginger & dried red ginger slices for food & wellness.</p>
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-xs font-semibold text-slate-600">Origin: West Java</span>
+                            <button onclick="openModal('ginger')" class="text-xs font-bold text-brand-red hover:underline flex items-center gap-1">View Specs &rarr;</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coffee 1: Sumatra Gayo Arabica -->
+                <div class="product-card bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition overflow-hidden group" data-category="coffee" data-name="sumatra gayo arabica coffee kopi">
+                    <div class="h-48 bg-slate-100 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=600&q=80" alt="Sumatra Gayo Coffee" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 bg-amber-800 text-white text-[10px] font-bold px-2.5 py-1 rounded-md">Green Coffee</span>
+                    </div>
+                    <div class="p-5">
+                        <span class="text-xs text-amber-800 font-bold">Arabica Coffee</span>
+                        <h3 class="text-xl font-bold text-slate-900 mt-1">Sumatra Gayo Arabica</h3>
+                        <p class="text-slate-500 text-xs mt-1">Grade 1 Specialty green beans, wet-hulled (Giling Basah) process.</p>
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-xs font-semibold text-slate-600">Origin: Aceh Highlands</span>
+                            <button onclick="openModal('sumatra-gayo')" class="text-xs font-bold text-amber-800 hover:underline flex items-center gap-1">View Specs &rarr;</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coffee 2: Lampung Robusta -->
+                <div class="product-card bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition overflow-hidden group" data-category="coffee" data-name="lampung robusta coffee kopi">
+                    <div class="h-48 bg-slate-100 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80" alt="Lampung Robusta" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 bg-amber-800 text-white text-[10px] font-bold px-2.5 py-1 rounded-md">Green Coffee</span>
+                    </div>
+                    <div class="p-5">
+                        <span class="text-xs text-amber-800 font-bold">Robusta Coffee</span>
+                        <h3 class="text-xl font-bold text-slate-900 mt-1">Sumatra Lampung Robusta</h3>
+                        <p class="text-slate-500 text-xs mt-1">Grade 1 ELB 354 counts, strong crema & dark chocolate profile.</p>
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-xs font-semibold text-slate-600">Origin: Lampung, Sumatra</span>
+                            <button onclick="openModal('lampung-robusta')" class="text-xs font-bold text-amber-800 hover:underline flex items-center gap-1">View Specs &rarr;</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coconut 1: VCO -->
+                <div class="product-card bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition overflow-hidden group" data-category="coconut" data-name="virgin coconut oil vco minyak kelapa">
+                    <div class="h-48 bg-slate-100 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=600&q=80" alt="Virgin Coconut Oil" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 bg-emerald-800 text-white text-[10px] font-bold px-2.5 py-1 rounded-md">Coconut Derivative</span>
+                    </div>
+                    <div class="p-5">
+                        <span class="text-xs text-emerald-800 font-bold">Pure Coconut Oil</span>
+                        <h3 class="text-xl font-bold text-slate-900 mt-1">Virgin Coconut Oil (VCO)</h3>
+                        <p class="text-slate-500 text-xs mt-1">Cold-pressed, unrefined organic VCO high in lauric acid content.</p>
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-xs font-semibold text-slate-600">Origin: Riau / Minahasa</span>
+                            <button onclick="openModal('vco')" class="text-xs font-bold text-emerald-800 hover:underline flex items-center gap-1">View Specs &rarr;</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Coconut 2: RBD Oil -->
+                <div class="product-card bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition overflow-hidden group" data-category="coconut" data-name="rbd coconut oil minyak goreng kelapa">
+                    <div class="h-48 bg-slate-100 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=600&q=80" alt="RBD Coconut Oil" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <span class="absolute top-3 left-3 bg-emerald-800 text-white text-[10px] font-bold px-2.5 py-1 rounded-md">Coconut Derivative</span>
+                    </div>
+                    <div class="p-5">
+                        <span class="text-xs text-emerald-800 font-bold">Industrial & Food Grade</span>
+                        <h3 class="text-xl font-bold text-slate-900 mt-1">RBD Coconut Oil</h3>
+                        <p class="text-slate-500 text-xs mt-1">Refined, Bleached & Deodorized coconut oil for food processing.</p>
+                        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                            <span class="text-xs font-semibold text-slate-600">Flexitank / Steel Drums</span>
+                            <button onclick="openModal('rbd-oil')" class="text-xs font-bold text-emerald-800 hover:underline flex items-center gap-1">View Specs &rarr;</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Global Offices & Dual-Hub Section -->
+    <section id="contact" class="py-20 bg-gradient-to-b from-brand-sand/40 to-brand-cream border-t border-brand-sand">
+        <div class="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-brand-red text-xs font-bold uppercase tracking-widest">Global Trade Infrastructure</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">Our Corporate Offices</h2>
+                <p class="text-slate-600 text-sm mt-2">Operating with head offices in Indonesia for direct origin sourcing and a trade hub in Singapore for seamless international transactions.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+
+                <!-- Indonesia Head Office -->
+                <div class="bg-white p-8 rounded-3xl border border-slate-200/80 shadow-md relative overflow-hidden">
+                    <div class="w-2.5 h-full bg-brand-red absolute left-0 top-0"></div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="text-2xl">🇮🇩</span>
+                        <div>
+                            <h3 class="font-extrabold text-xl text-slate-900">PT GARUDA AGRI INDONESIA</h3>
+                            <span class="text-xs text-brand-red font-bold">Indonesian Head Office & Procurement</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                        Jl TB Simatupang No.36, Cilandak Barat, Cilandak, Jakarta Selatan, DKI Jakarta 12430, Indonesia
+                    </p>
+                    <div class="space-y-2 text-sm text-slate-700 font-medium">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-globe text-brand-red w-5"></i> www.garudaagriindonesia.id
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-envelope text-brand-red w-5"></i> sales@garudaagriindonesia.id
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-emerald-600 w-5"></i> +62 814-0042-3432
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Singapore Office -->
+                <div class="bg-white p-8 rounded-3xl border border-slate-200/80 shadow-md relative overflow-hidden">
+                    <div class="w-2.5 h-full bg-amber-800 absolute left-0 top-0"></div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="text-2xl">🇸🇬</span>
+                        <div>
+                            <h3 class="font-extrabold text-xl text-slate-900">GMK ENTERPRISE PTE LTD</h3>
+                            <span class="text-xs text-amber-800 font-bold">Singapore International Trade Hub</span>
+                        </div>
+                    </div>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6">
+                        Blk 3025 Ubi Road 3, #02-115, Singapore 408653
+                    </p>
+                    <div class="space-y-2 text-sm text-slate-700 font-medium">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-globe text-amber-800 w-5"></i> www.gmkepl.com
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-envelope text-amber-800 w-5"></i> sales@gmkepl.com
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-emerald-600 w-5"></i> +65 8933-1126
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- RFQ Form Section -->
+    <section id="rfq" class="py-20 bg-brand-mahogany text-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-10">
+                <span class="text-amber-400 text-xs font-bold uppercase tracking-widest">B2B Trade Inquiries</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold mt-1">Request Product Specs & Quotation</h2>
+                <p class="text-amber-100/70 text-sm mt-2">Fill in your requirements below and our international trade desk will reply within 24 hours.</p>
+            </div>
+
+            <!-- Programmer Note: Hook form action to send_mail.php -->
+            <form onsubmit="handleFormSubmit(event)" class="bg-white/5 backdrop-blur-md p-8 rounded-3xl border border-white/10 space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-amber-200/80 mb-2">Your Name *</label>
+                        <input type="text" required placeholder="John Doe" class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-sm text-white placeholder-white/40 focus:outline-none focus:border-brand-red">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-amber-200/80 mb-2">Company Name *</label>
+                        <input type="text" required placeholder="Global Foods Ltd." class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-sm text-white placeholder-white/40 focus:outline-none focus:border-brand-red">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-amber-200/80 mb-2">Work Email *</label>
+                        <input type="email" required placeholder="john@company.com" class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-sm text-white placeholder-white/40 focus:outline-none focus:border-brand-red">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-amber-200/80 mb-2">Phone / WhatsApp *</label>
+                        <input type="text" required placeholder="+1 (555) 000-0000" class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-sm text-white placeholder-white/40 focus:outline-none focus:border-brand-red">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-amber-200/80 mb-2">Product Interest *</label>
+                        <select required class="w-full bg-slate-800 border border-white/20 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-red">
+                            <option value="">Select Category</option>
+                            <option value="spices">Premium Spices</option>
+                            <option value="coffee">Green Coffee Beans</option>
+                            <option value="coconut">Coconut Derivatives & Oil</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-amber-200/80 mb-2">Estimated Volume / Incoterm</label>
+                        <input type="text" placeholder="e.g., 1x20' FCL FOB Tanjung Priok" class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-sm text-white placeholder-white/40 focus:outline-none focus:border-brand-red">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-amber-200/80 mb-2">Specification & Order Details</label>
+                    <textarea rows="4" placeholder="Detail your target moisture, grade, destination port, or sample request..." class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-sm text-white placeholder-white/40 focus:outline-none focus:border-brand-red"></textarea>
+                </div>
+
+                <button type="submit" class="w-full bg-brand-red hover:bg-brand-darkred text-white font-bold py-4 rounded-xl shadow-lg transition text-base uppercase tracking-wider">
+                    Submit Inquiry To Trade Desk
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-800 text-sm">
+        <div class="max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div>
+                    <div class="font-bold text-white text-lg">PT GARUDA AGRI INDONESIA</div>
+                    <p class="text-xs text-slate-500 mt-1">© Copyright 2026 • All Rights Reserved</p>
+                </div>
+                <div class="flex gap-6 text-xs font-medium">
+                    <a href="#home" class="hover:text-white transition">Home</a>
+                    <a href="#products" class="hover:text-white transition">Products</a>
+                    <a href="#contact" class="hover:text-white transition">Offices</a>
+                    <a href="#rfq" class="hover:text-white transition">RFQ Form</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Technical Spec Modal -->
+    <div id="specModal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white max-w-2xl w-full rounded-3xl shadow-2xl overflow-hidden border border-slate-100 max-h-[90vh] flex flex-col">
+            <div class="p-6 bg-brand-sand/40 border-b border-brand-sand flex justify-between items-start">
+                <div>
+                    <span id="modalCategory" class="text-xs font-bold uppercase tracking-wider text-brand-red">Technical Specifications</span>
+                    <h3 id="modalTitle" class="text-2xl font-extrabold text-slate-900 mt-1">Product Title</h3>
+                </div>
+                <button onclick="closeModal()" class="text-slate-400 hover:text-slate-700 text-2xl font-bold p-1">&times;</button>
+            </div>
+
+            <div class="p-6 overflow-y-auto space-y-4 text-sm" id="modalContent">
+                <!-- Specs injected dynamically via JS -->
+            </div>
+
+            <div class="p-4 bg-slate-50 border-t border-slate-100 flex justify-between items-center">
+                <button onclick="alert('Programmer action: Link this button to actual PDF file inside /downloads/ folder.')" class="text-xs font-bold text-slate-600 hover:text-brand-red flex items-center gap-1.5">
+                    <i class="fa-solid fa-file-pdf text-red-600"></i> Download Spec Sheet (PDF)
+                </button>
+                <a href="#rfq" onclick="closeModal()" class="bg-brand-red text-white text-xs font-bold px-4 py-2 rounded-lg hover:bg-brand-darkred transition">
+                    Request Quote for this Product
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Interactions -->
+    <script>
+        // Modal Specification Data
+        const productSpecs = {
+            'cloves': {
+                title: 'Cloves (Cengkeh Lalpari / AB6)',
+                category: 'Premium Spice • HS Code 0907.10',
+                specs: [
+                    { label: 'Grade / Quality', val: 'Lalpari / AB6 Superior Export Quality' },
+                    { label: 'Moisture Content', val: '< 12%' },
+                    { label: 'Foreign Matter', val: '< 0.5%' },
+                    { label: 'Head Defect', val: '< 5%' },
+                    { label: 'Eugenol Content', val: '16% - 19%' },
+                    { label: 'Packaging', val: '50kg Jute Bags / PP Woven Bags' }
+                ]
+            },
+            'white-pepper': {
+                title: 'White Pepper (Muntok Double Washed)',
+                category: 'Premium Spice • HS Code 0904.11',
+                specs: [
+                    { label: 'Grade', val: 'Muntok Double Washed Whole' },
+                    { label: 'Moisture', val: '< 12.5%' },
+                    { label: 'Density', val: '600 g/l min' },
+                    { label: 'Extraneous Matter', val: '< 0.2%' },
+                    { label: 'Piperine Content', val: '4% - 6%' },
+                    { label: 'Packaging', val: '25kg / 50kg PP Bags with Inner Liner' }
+                ]
+            },
+            'black-pepper': {
+                title: 'Black Pepper (Lampung Bold)',
+                category: 'Premium Spice • HS Code 0904.11',
+                specs: [
+                    { label: 'Grade', val: 'Lampung Black Pepper FAQ / ASTA' },
+                    { label: 'Moisture', val: '< 12%' },
+                    { label: 'Density', val: '550 - 570 g/l' },
+                    { label: 'Light Berries', val: '< 2%' },
+                    { label: 'Packaging', val: '50kg Jute / PP Bags' }
+                ]
+            },
+            'sumatra-gayo': {
+                title: 'Sumatra Gayo Arabica Green Beans',
+                category: 'Green Coffee Beans • HS Code 0901.11',
+                specs: [
+                    { label: 'Grade', val: 'Specialty Grade 1 (Giling Basah)' },
+                    { label: 'Moisture', val: '11% - 12.5%' },
+                    { label: 'Defect Count', val: '< 11 Max (SCAA Grade)' },
+                    { label: 'Screen Size', val: '15 - 18' },
+                    { label: 'Cupping Notes', val: 'Eartho-spicy, cedar, dark chocolate, low acid' },
+                    { label: 'Packaging', val: '60kg Jute Bags with GrainPro Liner' }
+                ]
+            },
+            'lampung-robusta': {
+                title: 'Sumatra Lampung Robusta Green Beans',
+                category: 'Green Coffee Beans • HS Code 0901.11',
+                specs: [
+                    { label: 'Grade', val: 'Grade 1 ELB (Extra Large Grain)' },
+                    { label: 'Moisture', val: '< 13%' },
+                    { label: 'Defect Count', val: 'Max 11 - 25' },
+                    { label: 'Screen Size', val: '16 - 18' },
+                    { label: 'Packaging', val: '60kg Jute Bags' }
+                ]
+            },
+            'vco': {
+                title: 'Virgin Coconut Oil (VCO)',
+                category: 'Coconut Derivative • HS Code 1513.11',
+                specs: [
+                    { label: 'Extraction', val: 'Cold-Pressed, Centrifuge Process' },
+                    { label: 'Lauric Acid', val: '48% - 53%' },
+                    { label: 'Moisture Content', val: '< 0.1%' },
+                    { label: 'Free Fatty Acid (FFA)', val: '< 0.1%' },
+                    { label: 'Color / Appearance', val: 'Water Clear Transparent Liquid' },
+                    { label: 'Packaging Options', val: '20L Jerricans, 200L Drums, 1000L IBC Totes' }
+                ]
+            },
+            'rbd-oil': {
+                title: 'RBD Coconut Oil (Refined, Bleached, Deodorized)',
+                category: 'Coconut Derivative • HS Code 1513.19',
+                specs: [
+                    { label: 'Free Fatty Acid (FFA)', val: '< 0.07%' },
+                    { label: 'Moisture & Impurities', val: '< 0.1%' },
+                    { label: 'Iodine Value', val: '7.5 - 10.5' },
+                    { label: 'Color (Lovibond 5.25")', val: 'Red 0.5 - 1.5 Max' },
+                    { label: 'Packaging', val: 'Flexitank (21,000L), 190kg Steel Drums' }
+                ]
+            }
+        };
+
+        function openModal(key) {
+            const data = productSpecs[key] || {
+                title: 'Product Specifications',
+                category: 'Export Grade Specification',
+                specs: [
+                    { label: 'Quality Standard', val: 'Indonesian National Standard (SNI) / ISO Export Grade' },
+                    { label: 'Packaging', val: 'Bulk Export Standard Jute / PP Bags / Drums' }
+                ]
+            };
+
+            document.getElementById('modalTitle').innerText = data.title;
+            document.getElementById('modalCategory').innerText = data.category;
+
+            let html = '<table class="w-full border-collapse text-left"><tbody class="divide-y divide-slate-100">';
+            data.specs.forEach(s => {
+                html += `<tr><td class="py-2.5 font-bold text-slate-700 w-1/3">${s.label}</td><td class="py-2.5 text-slate-600">${s.val}</td></tr>`;
+            });
+            html += '</tbody></table>';
+
+            document.getElementById('modalContent').innerHTML = html;
+            document.getElementById('specModal').classList.remove('hidden');
+            document.body.classList.add('modal-active');
+        }
+
+        function closeModal() {
+            document.getElementById('specModal').classList.add('hidden');
+            document.body.classList.remove('modal-active');
+        }
+
+        function filterCategory(cat) {
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if(btn.dataset.cat === cat) {
+                    btn.classList.add('bg-brand-red', 'text-white');
+                    btn.classList.remove('text-slate-600');
+                } else {
+                    btn.classList.remove('bg-brand-red', 'text-white');
+                    btn.classList.add('text-slate-600');
+                }
+            });
+
+            document.querySelectorAll('.product-card').forEach(card => {
+                if (cat === 'all' || card.dataset.category === cat) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function filterProducts() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            document.querySelectorAll('.product-card').forEach(card => {
+                const name = card.dataset.name.toLowerCase();
+                if (name.includes(query)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            alert('Thank you for your inquiry! Your request has been logged. (Programmer Note: Connect this form to your PHP mailer or web3forms script).');
+        }
+    </script>
+</body>
+</html>

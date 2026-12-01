@@ -1,0 +1,19 @@
+# Local editor and operating system files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Temporary and generated development files
+*.log
+*.tmp
+*.swp
+*.swo
+node_modules/
+coverage/
+.phpunit.cache/
+
+# Local environment values; keep example templates shareable
+.env
+.env.*
+!.env.example

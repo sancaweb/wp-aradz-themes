@@ -1,0 +1,205 @@
+.aradz-product-archive,
+.aradz-single-product-page { padding: clamp( 44px, 6vw, 84px ) 0; background: #fdfbf7; }
+
+.aradz-product-archive__inner,
+.aradz-single-product-page__inner { width: min( 1500px, calc( 100% - 48px ) ); margin: 0 auto; }
+
+.aradz-product-archive .woocommerce-breadcrumb,
+.aradz-single-product-page .woocommerce-breadcrumb { margin: 0 0 22px; color: #718096; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; }
+.aradz-product-archive .woocommerce-breadcrumb a,
+.aradz-single-product-page .woocommerce-breadcrumb a { color: #8b3a2b; text-decoration: none; }
+.aradz-product-archive .woocommerce-breadcrumb a:hover,
+.aradz-single-product-page .woocommerce-breadcrumb a:hover { text-decoration: underline; }
+
+.aradz-product-archive-hero { display: grid; grid-template-columns: minmax( 0, 1fr ); align-items: center; gap: 36px; margin-bottom: 44px; padding: clamp( 30px, 5vw, 64px ); overflow: hidden; border: 1px solid #eadfd4; border-radius: 28px; background: linear-gradient( 135deg, #f5eee6 0%, #fff 100% ); }
+.aradz-product-archive-hero.has-image { grid-template-columns: minmax( 0, 1fr ) minmax( 240px, .72fr ); }
+.aradz-product-archive-hero__eyebrow,
+.aradz-product-contact__eyebrow { display: inline-block; color: #8b3a2b; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.aradz-product-archive-hero__title { margin: 12px 0 16px; color: #111827; font-family: 'Playfair Display', Georgia, serif; font-size: clamp( 42px, 6vw, 76px ); font-weight: 700; letter-spacing: -.035em; line-height: 1.05; }
+.aradz-product-archive-hero__description { max-width: 780px; color: #475569; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; line-height: 1.8; }
+.aradz-product-archive-hero__description > :last-child { margin-bottom: 0; }
+.aradz-product-archive-hero__note { display: flex; align-items: center; gap: 9px; margin-top: 22px; color: #087858; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 700; }
+.aradz-product-archive-hero__media { margin: 0; padding: 9px; border: 1px solid rgb( 255 255 255 / 88% ); border-radius: 24px; background: #fff; box-shadow: 0 16px 36px rgb( 38 31 25 / 12% ); }
+.aradz-product-archive-hero__image { display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: 17px; object-fit: cover; }
+
+.aradz-product-archive__toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin: 0 0 24px; }
+.aradz-product-archive__toolbar .woocommerce-notices-wrapper { flex-basis: 100%; }
+.aradz-product-archive__toolbar .woocommerce-result-count { float: none; margin: 0; color: #64748b; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; }
+.aradz-product-archive__toolbar .woocommerce-ordering { float: none; margin: 0; }
+.aradz-product-archive__toolbar .woocommerce-ordering select { min-height: 44px; padding: 8px 38px 8px 14px; border: 1px solid #d5dbe4; border-radius: 11px; background-color: #fff; color: #172033; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; }
+
+.aradz-product-archive ul.products { display: grid; gap: 24px; margin: 0 0 42px !important; padding: 0 !important; list-style: none; }
+.aradz-product-archive ul.products::before,
+.aradz-product-archive ul.products::after { display: none !important; content: none !important; }
+.aradz-product-archive ul.products.columns-2 { grid-template-columns: repeat( 2, minmax( 0, 1fr ) ); }
+.aradz-product-archive ul.products.columns-3 { grid-template-columns: repeat( 3, minmax( 0, 1fr ) ); }
+.aradz-product-archive ul.products.columns-4,
+.aradz-product-archive ul.products.columns-5,
+.aradz-product-archive ul.products.columns-6 { grid-template-columns: repeat( 4, minmax( 0, 1fr ) ); }
+.aradz-product-archive ul.products li.product { display: flex; float: none !important; flex-direction: column; width: auto !important; margin: 0 !important; padding: 0 0 18px; overflow: hidden; border: 1px solid #e4e8ee; border-radius: 20px; background: #fff; box-shadow: 0 8px 22px rgb( 24 35 55 / 5% ); transition: transform .2s ease, box-shadow .2s ease; }
+.aradz-product-archive ul.products li.product:hover { transform: translateY( -3px ); box-shadow: 0 16px 32px rgb( 24 35 55 / 11% ); }
+.aradz-product-archive ul.products li.product > a.woocommerce-LoopProduct-link { display: flex; flex: 1 1 auto; flex-direction: column; padding: 0 18px; color: inherit; text-decoration: none; }
+.aradz-product-archive ul.products li.product a img { width: calc( 100% + 36px ) !important; max-width: none; height: auto; aspect-ratio: 4 / 3; margin: 0 -18px 16px !important; background: #f4f1ed; object-fit: cover; }
+.aradz-product-card__category { align-self: flex-start; margin: 0 0 8px; padding: 5px 9px; border-radius: 999px; background: #f5eee6; color: #8b3a2b; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 10px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.aradz-product-archive ul.products li.product .woocommerce-loop-product__title { padding: 0; color: #111827; font-family: 'Playfair Display', Georgia, serif; font-size: 21px; font-weight: 700; line-height: 1.25; }
+.aradz-product-archive ul.products li.product .star-rating { margin: 8px 0; color: #c87924; }
+.aradz-product-card__description { display: block; margin: 9px 0 2px; color: #64748b; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; font-weight: 400; line-height: 1.7; }
+.aradz-product-archive ul.products li.product .price { margin: 12px 0 0; color: #8b3a2b; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; font-weight: 800; }
+.aradz-product-archive ul.products li.product .price del { color: #94a3b8; font-weight: 500; }
+.aradz-product-archive ul.products li.product .price ins { text-decoration: none; }
+.aradz-product-archive ul.products li.product a.button { align-self: stretch; margin: 16px 18px 0 !important; padding: 12px 15px; border: 0; border-radius: 11px; background: #8b3a2b; color: #fff; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; font-weight: 800; text-align: center; }
+.aradz-product-archive ul.products li.product a.button:hover { background: #6b2b1f; color: #fff; }
+.aradz-product-archive ul.products li.product a.added_to_cart { align-self: center; margin-top: 8px; color: #8b3a2b; font-size: 12px; }
+.aradz-product-archive .woocommerce-pagination { margin: 38px 0 0; }
+.aradz-product-archive .woocommerce-pagination ul.page-numbers { display: flex; justify-content: center; gap: 8px; border: 0; }
+.aradz-product-archive .woocommerce-pagination .page-numbers li { border: 0; }
+.aradz-product-archive .woocommerce-pagination .page-numbers a,
+.aradz-product-archive .woocommerce-pagination .page-numbers span { display: grid; min-width: 42px; height: 42px; place-items: center; border: 1px solid #e1d7ce; border-radius: 10px; background: #fff; color: #8b3a2b; }
+.aradz-product-archive .woocommerce-pagination .page-numbers span.current { border-color: #8b3a2b; background: #8b3a2b; color: #fff; }
+.aradz-product-archive .woocommerce-info { border-top-color: #8b3a2b; background: #fff; }
+
+.aradz-single-product-page { background: #fdfbf7; }
+.aradz-single-product-page .product { display: block; }
+.aradz-product-layout { display: flex; flex-direction: column; gap: 42px; }
+.aradz-product-layout__columns { display: grid !important; grid-template-columns: minmax( 0, 1.04fr ) minmax( 320px, .96fr ); align-items: start; gap: clamp( 30px, 5vw, 76px ); margin: 0 !important; }
+.aradz-product-layout__columns > .wp-block-column { min-width: 0; width: auto; margin: 0 !important; flex-basis: auto !important; }
+.aradz-product-template__gallery-column { grid-column: 1; grid-row: 1; }
+.aradz-product-template__details-column { grid-column: 2; grid-row: 1; min-width: 0; }
+.aradz-product-layout.is-layout-gallery-right .aradz-product-template__gallery-column { grid-column: 2; }
+.aradz-product-layout.is-layout-gallery-right .aradz-product-template__details-column { grid-column: 1; }
+.aradz-product-layout.is-layout-stacked .aradz-product-layout__columns { grid-template-columns: minmax( 0, 1fr ); }
+.aradz-product-layout.is-layout-stacked .aradz-product-template__gallery-column,
+.aradz-product-layout.is-layout-stacked .aradz-product-template__details-column { grid-column: 1; }
+.aradz-product-summary { min-width: 0; }
+.aradz-single-product-page div.product div.images.woocommerce-product-gallery { float: none !important; width: 100% !important; margin: 0 !important; padding: 14px; border: 1px solid #eadfd4; border-radius: 25px; background: #fff; box-shadow: 0 16px 36px rgb( 38 31 25 / 8% ); }
+.aradz-single-product-page .woocommerce-product-gallery__wrapper { overflow: hidden; border-radius: 17px; }
+.aradz-single-product-page .woocommerce-product-gallery__image img { width: 100%; aspect-ratio: 1 / 1; background: #f5f1eb; object-fit: contain; }
+.aradz-single-product-page .flex-control-thumbs { display: flex; gap: 10px; margin-top: 12px !important; padding: 0 !important; }
+.aradz-single-product-page .flex-control-thumbs li { float: none !important; width: 72px !important; }
+.aradz-single-product-page .flex-control-thumbs img { border: 1px solid #e5e7eb; border-radius: 9px; }
+.aradz-single-product-page div.product div.summary { float: none !important; width: 100% !important; margin: 0 !important; }
+.aradz-product-detail__category { display: inline-block; margin-bottom: 12px; padding: 6px 10px; border-radius: 999px; background: #f5eee6; color: #8b3a2b; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.aradz-single-product-page .product_title { margin: 0 0 14px; color: #111827; font-family: 'Playfair Display', Georgia, serif; font-size: clamp( 36px, 4vw, 56px ); font-weight: 700; letter-spacing: -.03em; line-height: 1.08; }
+.aradz-single-product-page .woocommerce-product-rating { margin: 0 0 15px; color: #c87924; }
+.aradz-single-product-page .price { color: #8b3a2b !important; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 21px !important; font-weight: 800; }
+.aradz-single-product-page .woocommerce-product-details__short-description { margin: 18px 0; color: #526174; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; line-height: 1.85; }
+.aradz-single-product-page form.cart { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 24px 0; }
+.aradz-single-product-page form.cart .quantity .qty { min-height: 48px; width: 82px; border: 1px solid #d5dbe4; border-radius: 10px; }
+.aradz-single-product-page button.single_add_to_cart_button { min-height: 48px; padding: 0 24px !important; border-radius: 11px !important; background: #8b3a2b !important; color: #fff !important; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; }
+.aradz-single-product-page button.single_add_to_cart_button:hover { background: #6b2b1f !important; }
+.aradz-single-product-page .variations select { min-height: 42px; border: 1px solid #d5dbe4; border-radius: 9px; }
+.aradz-single-product-page .product_meta { padding-top: 16px; border-top: 1px solid #e8e1d9; color: #64748b; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; line-height: 1.9; }
+.aradz-single-product-page .product_meta a { color: #8b3a2b; }
+.aradz-single-product-page .aradz-product-description { margin: 24px 0 0; padding: clamp( 20px, 2.4vw, 30px ); border: 1px solid #e4e8ee; border-radius: 20px; background: #fff; }
+.aradz-product-description__eyebrow { display: inline-block; color: #8b3a2b; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.aradz-product-description__heading h2 { margin: 8px 0 20px; color: #111827; font-family: 'Playfair Display', Georgia, serif; font-size: clamp( 30px, 4vw, 42px ); line-height: 1.15; }
+.aradz-product-description__content { color: #526174; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 15px; line-height: 1.85; }
+.aradz-product-description__content > :first-child { margin-top: 0; }
+.aradz-product-description__content > :last-child { margin-bottom: 0; }
+.aradz-product-description__content h2,
+.aradz-product-description__content h3,
+.aradz-product-description__content h4 { margin: 24px 0 10px; color: #172033; font-family: 'Playfair Display', Georgia, serif; }
+.aradz-product-description__content a { color: #8b3a2b; text-decoration: underline; text-underline-offset: 3px; }
+.aradz-product-description__content img { height: auto; border-radius: 14px; }
+.aradz-product-description__content table { width: 100%; border-collapse: collapse; }
+.aradz-product-description__content th,
+.aradz-product-description__content td { padding: 10px 12px; border: 1px solid #e5e7eb; text-align: left; }
+.aradz-single-product-page div.product .woocommerce-tabs,
+.aradz-single-product-page div.product .related,
+.aradz-single-product-page div.product .upsells { grid-column: 1 / -1; width: 100%; }
+.aradz-single-product-page .woocommerce-tabs { margin-top: 30px; padding: 26px; border: 1px solid #e4e8ee; border-radius: 20px; background: #fff; }
+.aradz-single-product-page .woocommerce-tabs ul.tabs { display: flex; gap: 8px; margin: 0 0 18px !important; padding: 0 !important; }
+.aradz-single-product-page .woocommerce-tabs ul.tabs::before,
+.aradz-single-product-page .woocommerce-tabs ul.tabs li::before,
+.aradz-single-product-page .woocommerce-tabs ul.tabs li::after { display: none !important; }
+.aradz-single-product-page .woocommerce-tabs ul.tabs li { margin: 0 !important; padding: 0 !important; border: 0 !important; background: transparent !important; }
+.aradz-single-product-page .woocommerce-tabs ul.tabs li a { display: block; padding: 10px 14px !important; border-radius: 9px; background: #f5eee6; color: #8b3a2b !important; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; font-weight: 800; }
+.aradz-single-product-page .woocommerce-tabs .panel { color: #526174; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; line-height: 1.8; }
+.aradz-single-product-page .woocommerce-tabs .panel h2,
+.aradz-single-product-page .related > h2,
+.aradz-single-product-page .upsells > h2 { color: #111827; font-family: 'Playfair Display', Georgia, serif; font-size: 30px; }
+.aradz-single-product-page .related ul.products,
+.aradz-single-product-page .upsells ul.products { display: grid; grid-template-columns: repeat( 4, minmax( 0, 1fr ) ); gap: 18px; margin: 0 !important; padding: 0 !important; list-style: none; }
+.aradz-single-product-page .related ul.products::before,
+.aradz-single-product-page .related ul.products::after,
+.aradz-single-product-page .upsells ul.products::before,
+.aradz-single-product-page .upsells ul.products::after { display: none !important; content: none !important; }
+.aradz-single-product-page .related ul.products li.product,
+.aradz-single-product-page .upsells ul.products li.product { display: flex; float: none !important; flex-direction: column; width: auto !important; margin: 0 !important; padding: 0 0 16px; overflow: hidden; border: 1px solid #e4e8ee; border-radius: 18px; background: #fff; box-shadow: 0 8px 22px rgb( 24 35 55 / 5% ); }
+.aradz-single-product-page .related ul.products li.product > a.woocommerce-LoopProduct-link,
+.aradz-single-product-page .upsells ul.products li.product > a.woocommerce-LoopProduct-link { display: flex; flex: 1 1 auto; flex-direction: column; padding: 0 14px; color: inherit; text-decoration: none; }
+.aradz-single-product-page .related ul.products li.product a img,
+.aradz-single-product-page .upsells ul.products li.product a img { width: calc( 100% + 28px ) !important; max-width: none; height: auto; aspect-ratio: 4 / 3; margin: 0 -14px 14px !important; background: #f4f1ed; object-fit: cover; }
+.aradz-single-product-page .related .aradz-product-card__category,
+.aradz-single-product-page .upsells .aradz-product-card__category { align-self: flex-start; margin: 0 0 8px; padding: 5px 9px; border-radius: 999px; background: #f5eee6; color: #8b3a2b; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 10px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.aradz-single-product-page .related .woocommerce-loop-product__title,
+.aradz-single-product-page .upsells .woocommerce-loop-product__title { padding: 0; color: #111827; font-family: 'Playfair Display', Georgia, serif; font-size: 19px; font-weight: 700; line-height: 1.25; }
+.aradz-single-product-page .related .price,
+.aradz-single-product-page .upsells .price { margin: 10px 0 0; color: #8b3a2b !important; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px !important; font-weight: 800; }
+.aradz-single-product-page .related .aradz-product-card__description,
+.aradz-single-product-page .upsells .aradz-product-card__description { display: block; margin: 8px 0 0; color: #64748b; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; font-weight: 400; line-height: 1.7; }
+.aradz-single-product-page .related a.button,
+.aradz-single-product-page .upsells a.button { align-self: stretch; margin: 14px 14px 0 !important; padding: 11px 12px; border: 0; border-radius: 10px; background: #8b3a2b; color: #fff; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 800; text-align: center; }
+.aradz-single-product-page .related a.button:hover,
+.aradz-single-product-page .upsells a.button:hover { background: #6b2b1f; color: #fff; }
+
+.aradz-product-contact { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin: 48px 0 8px; padding: clamp( 24px, 4vw, 42px ); border-radius: 22px; background: #2b1410; color: #fff; }
+.aradz-product-contact h2 { margin: 8px 0; color: #fff; font-family: 'Playfair Display', Georgia, serif; font-size: clamp( 26px, 3vw, 38px ); line-height: 1.15; }
+.aradz-product-contact p { margin: 0; color: #e5c4a9; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; line-height: 1.7; }
+.aradz-product-contact__eyebrow { color: #fbbf24; }
+.aradz-product-contact__button { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 20px; border-radius: 11px; background: #079669; color: #fff; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; font-weight: 800; text-decoration: none; }
+.aradz-product-contact__button:hover { background: #057d57; color: #fff; }
+
+@media ( max-width: 980px ) {
+	.aradz-product-archive ul.products.columns-3,
+	.aradz-product-archive ul.products.columns-4,
+	.aradz-product-archive ul.products.columns-5,
+	.aradz-product-archive ul.products.columns-6,
+	.aradz-single-product-page .related ul.products,
+	.aradz-single-product-page .upsells ul.products { grid-template-columns: repeat( 2, minmax( 0, 1fr ) ); }
+}
+
+@media ( max-width: 700px ) {
+	.aradz-product-archive,
+	.aradz-single-product-page { padding: 36px 0 52px; }
+	.aradz-product-archive__inner,
+	.aradz-single-product-page__inner { width: min( 100% - 32px, 640px ); }
+	.aradz-product-archive-hero,
+	.aradz-product-archive-hero.has-image { grid-template-columns: 1fr; gap: 24px; margin-bottom: 30px; padding: 28px 22px; border-radius: 22px; }
+	.aradz-product-archive-hero__title { font-size: clamp( 40px, 12vw, 58px ); }
+	.aradz-product-archive-hero__description { font-size: 15px; }
+	.aradz-product-archive__toolbar { align-items: flex-start; }
+	.aradz-product-archive ul.products.columns-2,
+	.aradz-product-archive ul.products.columns-3,
+	.aradz-product-archive ul.products.columns-4,
+	.aradz-product-archive ul.products.columns-5,
+	.aradz-product-archive ul.products.columns-6 { grid-template-columns: repeat( 2, minmax( 0, 1fr ) ); gap: 12px; }
+	.aradz-product-archive ul.products li.product > a.woocommerce-LoopProduct-link { padding: 0 12px; }
+	.aradz-product-archive ul.products li.product a img { width: calc( 100% + 24px ) !important; margin: 0 -12px 12px !important; }
+	.aradz-product-archive ul.products li.product .woocommerce-loop-product__title { font-size: 17px; }
+	.aradz-product-archive ul.products li.product a.button { margin-right: 12px !important; margin-left: 12px !important; padding: 11px 7px; font-size: 10px; }
+	.aradz-product-archive ul.products li.product .price { font-size: 13px; }
+	.aradz-product-layout { gap: 30px; }
+	.aradz-product-layout__columns { grid-template-columns: minmax( 0, 1fr ); gap: 22px; }
+	.aradz-product-layout__columns .aradz-product-template__gallery-column,
+	.aradz-product-layout__columns .aradz-product-template__details-column { grid-column: 1; grid-row: auto; }
+	.aradz-single-product-page div.product .woocommerce-tabs,
+	.aradz-single-product-page div.product .related,
+	.aradz-single-product-page div.product .upsells { grid-column: 1; }
+	.aradz-single-product-page .woocommerce-tabs { padding: 18px; }
+	.aradz-single-product-page .aradz-product-description { padding: 22px 18px; }
+	.aradz-single-product-page .related ul.products,
+	.aradz-single-product-page .upsells ul.products { gap: 12px; }
+	.aradz-product-contact { align-items: flex-start; flex-direction: column; margin-top: 34px; }
+	.aradz-product-contact__button { width: 100%; }
+}
+
+@media ( max-width: 420px ) {
+	.aradz-product-archive ul.products.columns-2,
+	.aradz-product-archive ul.products.columns-3,
+	.aradz-product-archive ul.products.columns-4,
+	.aradz-product-archive ul.products.columns-5,
+	.aradz-product-archive ul.products.columns-6,
+	.aradz-single-product-page .related ul.products,
+	.aradz-single-product-page .upsells ul.products { grid-template-columns: 1fr; }
+}

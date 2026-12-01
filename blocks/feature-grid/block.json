@@ -1,0 +1,35 @@
+{
+  "apiVersion": 2,
+  "name": "aradz/feature-grid",
+  "title": "Aradz Feature Grid",
+  "category": "design",
+  "icon": "screenoptions",
+  "description": "A reusable grid for company values, strengths, and service highlights.",
+  "textdomain": "aradz-themes",
+  "editorScript": "file:./index.js",
+  "style": "file:./style.css",
+  "editorStyle": "file:./editor.css",
+  "attributes": {
+    "sectionId": { "type": "string", "default": "our-commitment" },
+    "eyebrow": { "type": "string", "default": "Why Garuda Agri" },
+    "title": { "type": "string", "default": "What we bring to every partnership" },
+    "description": { "type": "string", "default": "Local sourcing, careful quality control, and reliable global trade support." },
+    "columns": { "type": "number", "default": 4 },
+    "background": { "type": "string", "default": "sand" },
+    "items": {
+      "type": "array",
+      "default": [
+        { "icon": "fa-handshake", "title": "Farmer partnerships", "description": "We work closely with local farmers and cooperatives to support reliable, traceable sourcing.", "accent": "red" },
+        { "icon": "fa-award", "title": "Quality control", "description": "Every batch is sorted, processed, and packed to meet the agreed product specifications.", "accent": "amber" },
+        { "icon": "fa-globe", "title": "Global trade support", "description": "Our Indonesia and Singapore offices support international buyers across the trade process.", "accent": "green" },
+        { "icon": "fa-leaf", "title": "Responsible sourcing", "description": "We support sustainable and ethical agricultural practices with our producer network.", "accent": "red" }
+      ]
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": false,
+    "multiple": true,
+    "customClassName": false
+  }
+}

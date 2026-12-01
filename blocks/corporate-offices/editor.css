@@ -1,0 +1,93 @@
+.aradz-corporate-offices-editor {
+	padding: 28px;
+	border: 1px solid #ead9cd;
+	border-radius: 18px;
+	background: #fbf8f3;
+	color: #172033;
+}
+
+.aradz-office-editor-heading {
+	max-width: 720px;
+	margin: 0 auto 24px;
+	text-align: center;
+}
+
+.aradz-office-editor-heading > span {
+	color: #8b3a2b;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+}
+
+.aradz-office-editor-heading h2 {
+	margin: 6px 0;
+	font-family: Georgia, serif;
+	font-size: clamp(24px, 3vw, 38px);
+	line-height: 1.15;
+}
+
+.aradz-office-editor-heading p {
+	color: #586477;
+}
+
+.aradz-office-editor-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 16px;
+}
+
+.aradz-office-editor-card {
+	display: flex;
+	gap: 12px;
+	min-width: 0;
+	padding: 20px;
+	border: 1px solid #e2e7ed;
+	border-radius: 16px;
+	background: #fff;
+}
+
+.aradz-office-editor-flag {
+	display: flex;
+	flex: 0 0 auto;
+	align-items: flex-start;
+}
+
+.aradz-office-editor-card strong,
+.aradz-office-editor-card span,
+.aradz-office-editor-card small {
+	display: block;
+}
+
+.aradz-office-editor-card strong {
+	font-size: 15px;
+}
+
+.aradz-office-editor-card span,
+.aradz-office-editor-card p,
+.aradz-office-editor-card small {
+	margin-top: 5px;
+	color: #647084;
+	font-size: 12px;
+}
+
+.aradz-office-editor-card p {
+	margin-bottom: 0;
+}
+
+.aradz-office-editor-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px;
+	margin: -4px 0 14px;
+}
+
+@media (max-width: 700px) {
+	.aradz-corporate-offices-editor {
+		padding: 18px;
+	}
+
+	.aradz-office-editor-grid {
+		grid-template-columns: 1fr;
+	}
+}

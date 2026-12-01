@@ -1,0 +1,34 @@
+{
+  "apiVersion": 2,
+  "name": "aradz/product-portfolio-manual",
+  "title": "Aradz Product Portfolio Manual",
+  "category": "design",
+  "icon": "products",
+  "description": "Displays WooCommerce products in a manually assigned order for each category tab.",
+  "textdomain": "aradz-themes",
+  "editorScript": "aradz-product-portfolio-manual-editor",
+  "editorStyle": "file:./editor.css",
+  "attributes": {
+    "sectionId": { "type": "string", "default": "products-manual" },
+    "eyebrow": { "type": "string", "default": "Agricultural Export Catalog" },
+    "title": { "type": "string", "default": "Our Product Portfolio" },
+    "description": { "type": "string", "default": "Browse our export-ready products from Indonesian agricultural producers." },
+    "categoryIds": { "type": "array", "default": [] },
+    "manualProducts": { "type": "object", "default": { "all": [] } },
+    "columns": { "type": "number", "default": 4 },
+    "showSearch": { "type": "boolean", "default": true },
+    "searchPlaceholder": { "type": "string", "default": "Search products..." },
+    "showFilters": { "type": "boolean", "default": true },
+    "allLabel": { "type": "string", "default": "All" },
+    "showBadges": { "type": "boolean", "default": true },
+    "showDescription": { "type": "boolean", "default": true },
+    "showProductLink": { "type": "boolean", "default": true },
+    "productLinkText": { "type": "string", "default": "View Product" },
+    "emptyMessage": { "type": "string", "default": "No published WooCommerce products found." }
+  },
+  "supports": {
+    "html": false,
+    "align": false,
+    "multiple": true
+  }
+}

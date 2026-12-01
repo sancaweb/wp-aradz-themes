@@ -1,0 +1,32 @@
+.aradz-social-links-editor {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+	min-height: 48px;
+	padding: 12px;
+	border: 1px dashed #d9c7bb;
+	border-radius: 12px;
+	background: #fcfaf7;
+}
+
+.aradz-social-links-editor--align-left { justify-content: flex-start; }
+.aradz-social-links-editor--align-center { justify-content: center; }
+.aradz-social-links-editor--align-right { justify-content: flex-end; }
+.aradz-social-links-editor__link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	width: 40px;
+	height: 40px;
+	border: 1px solid #e5d9d0;
+	border-radius: 999px;
+	background: #fff;
+	color: #8b3a2b;
+}
+
+.aradz-social-links-editor__link.is-labeled { width: auto; padding: 0 12px; }
+.aradz-social-links-editor--size-small .aradz-social-links-editor__link { width: 34px; height: 34px; }
+.aradz-social-links-editor--size-large .aradz-social-links-editor__link { width: 48px; height: 48px; }
+.aradz-social-links-editor__empty { margin: 0; color: #646970; font-size: 12px; }

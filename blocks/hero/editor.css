@@ -1,0 +1,136 @@
+.aradz-hero-editor {
+	display: grid;
+	grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.9fr);
+	gap: 28px;
+	align-items: center;
+	padding: 28px;
+	border: 1px solid #ead9cd;
+	border-radius: 18px;
+	background: linear-gradient(180deg, #f7efe8 0%, #fffdf9 70%);
+	color: #172033;
+}
+
+.aradz-hero-editor-copy h2 {
+	margin: 18px 0 12px;
+	font-family: Georgia, serif;
+	font-size: clamp(28px, 4vw, 48px);
+	line-height: 1.05;
+}
+
+.aradz-hero-editor-copy p,
+.aradz-hero-editor-card p {
+	color: #586477;
+}
+
+.aradz-hero-editor-badge {
+	display: inline-block;
+	padding: 7px 12px;
+	border: 1px solid #dfbdb0;
+	border-radius: 999px;
+	background: #f2e4dc;
+	color: #8b3a2b;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+}
+
+.aradz-hero-editor-stats {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 12px;
+	margin-top: 20px;
+	padding-top: 16px;
+	border-top: 1px solid #ead9cd;
+}
+
+.aradz-hero-editor-stats b,
+.aradz-hero-editor-stats span {
+	display: block;
+}
+
+.aradz-hero-editor-stats b {
+	color: #8b3a2b;
+	font-size: 21px;
+}
+
+.aradz-hero-editor-stats span,
+.aradz-hero-editor-card small,
+.aradz-hero-editor-detail span {
+	color: #697487;
+	font-size: 12px;
+}
+
+.aradz-hero-editor-buttons {
+	margin-top: 20px;
+	color: #8b3a2b;
+	font-weight: 700;
+}
+
+.aradz-hero-editor-social-links {
+	display: flex;
+	justify-content: center;
+	gap: 10px;
+	margin-top: 14px;
+	color: #8b3a2b;
+}
+
+.aradz-hero-editor-social-link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 34px;
+	height: 34px;
+	border: 1px solid #ead9cd;
+	border-radius: 999px;
+	background: #fff;
+}
+
+.aradz-hero-editor-card {
+	padding: 24px;
+	border: 1px solid #ead9cd;
+	border-radius: 20px;
+	background: #fff;
+	box-shadow: 0 12px 24px rgb(23 32 51 / 10%);
+}
+
+.aradz-hero-editor-card h3 {
+	margin: 12px 0 4px;
+	font-family: Georgia, serif;
+	font-size: 19px;
+}
+
+.aradz-hero-editor-card > small {
+	display: inline-block;
+	padding: 5px 10px;
+	border-radius: 999px;
+	background: #f59e0b;
+	color: #fff;
+	font-weight: 700;
+}
+
+.aradz-hero-editor-detail {
+	margin-top: 14px;
+}
+
+.aradz-hero-editor-detail b,
+.aradz-hero-editor-detail span {
+	display: block;
+}
+
+.aradz-hero-editor-group {
+	margin: 18px 0;
+	padding-top: 12px;
+	border-top: 1px solid #ddd;
+}
+
+@media (max-width: 782px) {
+	.aradz-hero-editor {
+		grid-template-columns: 1fr;
+		padding: 20px;
+	}
+}
+
+@media (min-width: 1024px) {
+	.aradz-hero-editor-social-links { justify-content: flex-start; }
+}

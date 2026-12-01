@@ -1,0 +1,20 @@
+{
+  "apiVersion": 2,
+  "name": "aradz/news-archive",
+  "title": "Aradz News Archive",
+  "category": "design",
+  "icon": "media-document",
+  "description": "A category-aware archive of published WordPress news posts.",
+  "textdomain": "aradz-themes",
+  "editorScript": "aradz-news-archive-editor",
+  "editorStyle": "file:./editor.css",
+  "attributes": {
+    "eyebrow": { "type": "string", "default": "Garuda Agri Journal" },
+    "title": { "type": "string", "default": "News & Updates" },
+    "description": { "type": "string", "default": "Stay informed with industry trends, market insights, and company activities." },
+    "postsPerPage": { "type": "number", "default": 6 },
+    "showFeatured": { "type": "boolean", "default": true },
+    "categoryOrder": { "type": "array", "default": [], "items": { "type": "number" } }
+  },
+  "supports": { "html": false, "align": false, "multiple": false, "customClassName": false }
+}

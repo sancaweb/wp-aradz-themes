@@ -1,0 +1,21 @@
+.aradz-news-archive-editor { padding: 38px 28px; background: #fcfaf7; border: 1px solid #eee4da; border-radius: 18px; }
+.aradz-news-archive-editor__heading { max-width: 800px; margin: 0 auto 22px; text-align: center; }
+.aradz-news-archive-editor__heading > span { color: #8b3a2b; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.aradz-news-archive-editor__heading h2 { margin: 10px 0; color: #111827; font: 700 40px/1.1 Georgia, serif; }
+.aradz-news-archive-editor__heading p { color: #526173; }
+.aradz-news-archive-editor__categories { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 20px 0; }
+.aradz-news-archive-editor__chip { padding: 8px 14px; border: 1px solid #e2d8ce; border-radius: 999px; background: #fff; color: #344054; font-size: 12px; }
+.aradz-news-archive-editor__chip.is-active { border-color: #8b3a2b; background: #8b3a2b; color: #fff; }
+.aradz-news-archive-editor__order-help { margin-top: 0; color: #646970; font-size: 12px; }
+.aradz-news-archive-editor__category-order { margin: 0; padding-left: 24px; }
+.aradz-news-archive-editor__category-order-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 40px; padding: 4px 8px; border-bottom: 1px solid #e0e0e0; }
+.aradz-news-archive-editor__category-actions { display: flex; flex: 0 0 auto; gap: 2px; }
+.aradz-news-archive-editor__category-actions .components-button { min-width: 32px; justify-content: center; }
+.aradz-news-archive-editor__preview { overflow: hidden; border: 1px solid #e8e1d9; border-radius: 16px; background: #fff; }
+.aradz-news-archive-editor__feature { display: grid; grid-template-columns: minmax( 0, 1.1fr ) minmax( 0, .9fr ); align-items: center; gap: 24px; padding: 20px; }
+.aradz-news-archive-editor__image { display: grid; min-height: 210px; place-items: center; border-radius: 12px; background: linear-gradient( 135deg, #ead9c8, #f6eee5 ); color: #75402f; font-size: 12px; text-align: center; }
+.aradz-news-archive-editor__copy > span { color: #8b3a2b; font-size: 11px; font-weight: 700; }
+.aradz-news-archive-editor__copy > strong { display: block; margin: 10px 0; color: #111827; font: 700 23px/1.2 Georgia, serif; }
+.aradz-news-archive-editor__copy p, .aradz-news-archive-editor__note { color: #596779; font-size: 12px; line-height: 1.65; }
+.aradz-news-archive-editor__note { margin: 0; padding: 14px 18px; border-top: 1px solid #eee8e2; background: #fcfaf7; }
+@media ( max-width: 680px ) { .aradz-news-archive-editor__feature { grid-template-columns: 1fr; } }

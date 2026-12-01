@@ -1,0 +1,30 @@
+.aradz-vision-mission { padding: clamp( 50px, 6.5vw, 88px ) 0; border-top: 1px solid #e7e4df; }
+.aradz-vision-mission.is-background-white { background: #fff; }
+.aradz-vision-mission.is-background-cream { background: #fdfbf7; }
+.aradz-vision-mission.is-background-sand { background: #f5eee6; }
+.aradz-vision-mission__inner { display: grid; grid-template-columns: minmax( 280px, .9fr ) minmax( 0, 1.1fr ); align-items: center; gap: clamp( 36px, 7vw, 104px ); width: min( 1300px, calc( 100% - 48px ) ); margin: 0 auto; }
+.aradz-vision-mission__media { min-width: 0; margin: 0; padding: 9px; border: 1px solid #eadfd4; border-radius: 22px; background: #fff; box-shadow: 0 14px 32px rgb( 38 31 25 / 9% ); }
+.aradz-vision-mission__image,
+.aradz-vision-mission__placeholder { display: block; width: 100%; min-height: 300px; aspect-ratio: 4 / 5; border-radius: 15px; }
+.aradz-vision-mission__image { height: 100%; object-fit: cover; }
+.aradz-vision-mission__placeholder { display: grid; place-items: center; padding: 24px; background: #f2e8dc; color: #8b3a2b; font-weight: 700; text-align: center; }
+.aradz-vision-mission.is-image-right .aradz-vision-mission__media { order: 2; }
+.aradz-vision-mission.has-no-image .aradz-vision-mission__inner { grid-template-columns: minmax( 0, 960px ); justify-content: center; }
+.aradz-vision-mission__content { display: grid; gap: 32px; }
+.aradz-vision-mission__title { margin: 0 0 20px; color: #111827; font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp( 32px, 3.5vw, 44px ); font-weight: 800; letter-spacing: -.025em; line-height: 1.15; }
+.aradz-vision-mission__text { margin: 0; color: #475569; font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp( 16px, 1.6vw, 22px ); line-height: 1.8; }
+.aradz-vision-mission__list { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.aradz-vision-mission__item { display: grid; grid-template-columns: 54px minmax( 0, 1fr ); align-items: center; gap: 18px; color: #475569; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 16px; line-height: 1.75; }
+.aradz-vision-mission__icon { display: grid; width: 52px; height: 52px; place-items: center; border: 1px solid #14532d; border-radius: 50%; background: #26920e; color: #fff; font-size: 20px; }
+
+@media ( max-width: 760px ) {
+	.aradz-vision-mission { padding: 50px 0; }
+	.aradz-vision-mission__inner { grid-template-columns: 1fr; gap: 28px; width: min( 100% - 32px, 640px ); }
+	.aradz-vision-mission.is-image-right .aradz-vision-mission__media { order: 0; }
+	.aradz-vision-mission__image,
+	.aradz-vision-mission__placeholder { min-height: 0; aspect-ratio: 4 / 3; }
+	.aradz-vision-mission__content { gap: 28px; }
+	.aradz-vision-mission__title { margin-bottom: 14px; font-size: clamp( 29px, 8vw, 38px ); }
+	.aradz-vision-mission__item { grid-template-columns: 48px minmax( 0, 1fr ); gap: 14px; font-size: 15px; }
+	.aradz-vision-mission__icon { width: 46px; height: 46px; font-size: 18px; }
+}

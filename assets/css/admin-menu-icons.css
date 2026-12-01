@@ -1,0 +1,23 @@
+.aradz-menu-icon-field .title {
+    display: inline-block;
+    min-width: 68px;
+    font-weight: 600;
+}
+
+.aradz-menu-icon-select {
+    max-width: 220px;
+}
+
+.aradz-menu-icon-preview {
+    display: inline-flex;
+    width: 28px;
+    height: 28px;
+    align-items: center;
+    justify-content: center;
+    margin-left: 8px;
+    border: 1px solid #dcdcde;
+    border-radius: 4px;
+    background: #f6f7f7;
+    color: #8b3a2b;
+    vertical-align: middle;
+}

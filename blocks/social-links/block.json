@@ -1,0 +1,22 @@
+{
+  "apiVersion": 2,
+  "name": "aradz/social-links",
+  "title": "Aradz Social Links",
+  "category": "design",
+  "icon": "share",
+  "description": "Reusable social media icons that use the site-wide social link settings.",
+  "textdomain": "aradz-themes",
+  "editorScript": "aradz-social-links-editor",
+  "editorStyle": "file:./editor.css",
+  "attributes": {
+    "alignment": { "type": "string", "default": "left" },
+    "size": { "type": "string", "default": "medium" },
+    "showLabels": { "type": "boolean", "default": false }
+  },
+  "supports": {
+    "html": false,
+    "align": false,
+    "multiple": true,
+    "customClassName": true
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "apiVersion": 2,
+  "name": "aradz/contact-form",
+  "title": "Aradz Contact Form",
+  "category": "widgets",
+  "icon": "email-alt",
+  "description": "Contact form with server verified Google reCAPTCHA and editable heading and image.",
+  "textdomain": "aradz-themes",
+  "editorScript": "file:./index.js",
+  "style": "file:./style.css",
+  "editorStyle": "file:./editor.css",
+  "attributes": {
+    "sectionId": { "type": "string", "default": "contact-form" },
+    "eyebrow": { "type": "string", "default": "Get in touch" },
+    "title": { "type": "string", "default": "Send Us A Message" },
+    "description": { "type": "string", "default": "Tell us what you need and our international trade team will get back to you within 1–2 business days." },
+    "buttonText": { "type": "string", "default": "Send Message" },
+    "imageId": { "type": "number", "default": 0 },
+    "imageUrl": { "type": "string", "default": "" },
+    "imageAlt": { "type": "string", "default": "" }
+  },
+  "supports": { "html": false, "align": false, "multiple": true, "customClassName": false }
+}

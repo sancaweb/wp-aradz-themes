@@ -1,0 +1,5 @@
+.editor-styles-wrapper .aradz-feature-grid { margin-right: 0; margin-left: 0; }
+.editor-styles-wrapper .aradz-feature-grid__items { grid-template-columns: repeat( 2, minmax( 0, 1fr ) ); }
+.editor-styles-wrapper .aradz-feature-grid__items.has-4-columns { grid-template-columns: repeat( 2, minmax( 0, 1fr ) ); }
+.editor-styles-wrapper .aradz-feature-card { box-sizing: border-box; }
+.editor-styles-wrapper .aradz-feature-card__editor-icon { font-size: 8px; font-weight: 800; line-height: 1; text-align: center; text-transform: uppercase; }

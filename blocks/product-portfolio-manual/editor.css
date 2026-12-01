@@ -1,0 +1,131 @@
+.aradz-product-portfolio-editor {
+	padding: 28px;
+	border: 1px solid #ead9cd;
+	border-radius: 18px;
+	background: #fbf8f3;
+	color: #172033;
+}
+
+.aradz-portfolio-editor-heading > span {
+	color: #8b3a2b;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+}
+
+.aradz-portfolio-editor-heading h2 {
+	margin: 6px 0;
+	font-family: Georgia, serif;
+	font-size: clamp(24px, 3vw, 38px);
+	line-height: 1.15;
+}
+
+.aradz-portfolio-editor-heading p {
+	max-width: 720px;
+	color: #586477;
+}
+
+.aradz-portfolio-editor-source {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 14px;
+	margin-top: 20px;
+	padding: 16px;
+	border: 1px solid #d8dfe8;
+	border-radius: 10px;
+	background: #fff;
+	color: #354154;
+}
+
+.aradz-portfolio-editor-source strong {
+	color: #8b3a2b;
+	font-size: 13px;
+}
+
+.aradz-portfolio-editor-source span,
+.aradz-portfolio-editor-source small {
+	color: #647084;
+	font-size: 12px;
+}
+
+.aradz-portfolio-editor-source p {
+	flex-basis: 100%;
+	margin: 0;
+	font-size: 13px;
+}
+
+.aradz-portfolio-category-list {
+	max-height: 260px;
+	overflow-y: auto;
+	margin: 0 0 20px;
+	padding: 8px 12px;
+	border: 1px solid #dcdcde;
+}
+
+.aradz-portfolio-category-list legend {
+	padding: 0 5px;
+	font-weight: 600;
+	font-size: 12px;
+	line-height: 1.4;
+	color: #1e1e1e;
+}
+
+.aradz-portfolio-category-list .components-base-control {
+	margin-bottom: 8px;
+	font-size: 12px;
+	color: #647084;
+}
+
+.aradz-portfolio-category-list .components-base-control:last-child {
+	margin-bottom: 0;
+	color: #647084;
+}
+
+.aradz-manual-product-order {
+	margin-top: 18px;
+	padding: 16px;
+	border: 1px solid #d8dfe8;
+	border-radius: 10px;
+	background: #fff;
+}
+
+.aradz-manual-product-order h4 {
+	margin: 0 0 12px;
+	color: #8b3a2b;
+	font-size: 14px;
+}
+
+.aradz-manual-product-order-list {
+	margin: 14px 0 0;
+	padding-left: 24px;
+}
+
+.aradz-manual-product-order-list li {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin: 0;
+	padding: 8px 0;
+	border-bottom: 1px solid #edf0f3;
+	font-size: 12px;
+}
+
+.aradz-manual-product-order-actions {
+	display: flex;
+	flex: 0 0 auto;
+	gap: 4px;
+}
+
+.aradz-manual-product-order-actions .components-button {
+	min-width: 32px;
+	justify-content: center;
+}
+
+@media (max-width: 600px) {
+	.aradz-product-portfolio-editor {
+		padding: 18px;
+	}
+}

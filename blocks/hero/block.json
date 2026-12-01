@@ -1,0 +1,56 @@
+{
+  "apiVersion": 2,
+  "name": "aradz/hero",
+  "title": "Aradz Hero",
+  "category": "design",
+  "icon": "cover-image",
+  "description": "Homepage hero section styled for the Aradz Garuda Agri theme.",
+  "textdomain": "aradz-themes",
+  "editorScript": "aradz-home-hero-editor",
+  "editorStyle": "file:./editor.css",
+  "attributes": {
+    "badgeText": { "type": "string", "default": "Direct Origin Agricultural Exporter" },
+    "badgeIcon": { "type": "string", "default": "fa-award" },
+    "headlineLead": { "type": "string", "default": "Indonesian Premium" },
+    "headlineSpices": { "type": "string", "default": "Spices" },
+    "headlineGreen": { "type": "string", "default": "Green" },
+    "headlineCoffee": { "type": "string", "default": "Coffee" },
+    "headlineCoconut": { "type": "string", "default": "Coconut" },
+    "headlineEnding": { "type": "string", "default": "Derivatives" },
+    "introBrand": { "type": "string", "default": "PT Garuda Agri Indonesia" },
+    "introText": { "type": "string", "default": "supplies high-grade agricultural commodities directly from Indonesian farmer networks to global industrial buyers, food processors, and commodity traders worldwide." },
+    "statistics": {
+      "type": "array",
+      "default": [
+        { "value": "100%", "label": "Direct Sourcing" },
+        { "value": "Grade A", "label": "Export Quality" },
+        { "value": "FCL / LCL", "label": "Global Shipping" }
+      ]
+    },
+    "primaryButtonText": { "type": "string", "default": "Explore Product Catalog" },
+    "primaryButtonUrl": { "type": "string", "default": "#products" },
+    "whatsappButtonText": { "type": "string", "default": "Instant WhatsApp Sales" },
+    "whatsappNumber": { "type": "string", "default": "6281400423432" },
+    "showSocialLinks": { "type": "boolean", "default": true },
+    "cardBadge": { "type": "string", "default": "Export Ready" },
+    "cardTitle": { "type": "string", "default": "" },
+    "cardSubtitle": { "type": "string", "default": "Jakarta Head Office & Singapore Trading Hub" },
+    "details": {
+      "type": "array",
+      "default": [
+        { "icon": "fa-box-archive", "title": "Bulk & OEM Packaging:", "text": "Jute bags with GrainPro, Flexitanks, Steel Drums, IBC Totes" },
+        { "icon": "fa-ship", "title": "Port of Loading:", "text": "Tanjung Priok, Jakarta (FOB, CFR, CIF terms)" },
+        { "icon": "fa-file-contract", "title": "Export Documentation:", "text": "COA, Phytosanitary Certificate, Bill of Lading, Fumigation" }
+      ]
+    },
+    "cardFooterText": { "type": "string", "default": "Sample Requests Available" },
+    "cardFooterLinkText": { "type": "string", "default": "Get Specs" },
+    "cardFooterUrl": { "type": "string", "default": "#rfq" }
+  },
+  "supports": {
+    "html": false,
+    "align": false,
+    "customClassName": false,
+    "multiple": false
+  }
+}

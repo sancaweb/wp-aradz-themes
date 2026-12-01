@@ -1,0 +1,31 @@
+{
+  "apiVersion": 2,
+  "name": "aradz/story-section",
+  "title": "Aradz Story Section",
+  "category": "design",
+  "icon": "text-page",
+  "description": "A company story section with rich-formatted copy, an image, and an optional link.",
+  "textdomain": "aradz-themes",
+  "editorScript": "file:./index.js",
+  "style": "file:./style.css",
+  "editorStyle": "file:./editor.css",
+  "attributes": {
+    "sectionId": { "type": "string", "default": "our-story" },
+    "eyebrow": { "type": "string", "default": "Our Story" },
+    "title": { "type": "string", "default": "Rooted in Indonesia. Connected to global buyers." },
+    "body": { "type": "string", "default": "PT Garuda Agri Indonesia is an Indonesian export company specializing in high-quality agricultural products, with a primary focus on spices. We work closely with local farmers and cooperatives to bring authentic Indonesian flavors to the global stage.\n\nIndonesia has been known for centuries as the Spice Islands, and we proudly continue this tradition by connecting Indonesian producers with global buyers." },
+    "imageId": { "type": "number", "default": 0 },
+    "imageUrl": { "type": "string", "default": "" },
+    "imageAlt": { "type": "string", "default": "" },
+    "imagePosition": { "type": "string", "default": "left" },
+    "background": { "type": "string", "default": "white" },
+    "buttonText": { "type": "string", "default": "" },
+    "buttonUrl": { "type": "string", "default": "" }
+  },
+  "supports": {
+    "html": false,
+    "align": false,
+    "multiple": true,
+    "customClassName": false
+  }
+}

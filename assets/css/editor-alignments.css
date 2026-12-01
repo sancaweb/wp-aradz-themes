@@ -1,0 +1,14 @@
+.has-text-align-left { text-align: left; }
+.has-text-align-center { text-align: center; }
+.has-text-align-right { text-align: right; }
+.has-text-align-justify { text-align: justify; }
+.alignleft { float: left; margin: .35em 1.5em 1em 0; }
+.alignright { float: right; margin: .35em 0 1em 1.5em; }
+.aligncenter { display: block; clear: both; margin-right: auto; margin-left: auto; }
+.alignwide, .alignfull { display: block; box-sizing: border-box; width: 100%; max-width: 100%; margin-right: 0; margin-left: 0; }
+.alignwide img, .alignfull img { display: block; width: 100%; height: auto; }
+
+@media ( max-width: 640px ) {
+	.alignleft { float: left; max-width: min( 46%, 180px ); margin: .25em 12px .75em 0; }
+	.alignright { float: right; max-width: min( 46%, 180px ); margin: .25em 0 .75em 12px; }
+}

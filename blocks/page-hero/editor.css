@@ -1,0 +1,4 @@
+.editor-styles-wrapper .aradz-page-hero { box-sizing: border-box; }
+.editor-styles-wrapper .aradz-page-hero__title { font-size: clamp( 32px, 5vw, 64px ); }
+.editor-styles-wrapper .aradz-page-hero__placeholder { min-height: 220px; }
+.editor-styles-wrapper .aradz-page-hero__button { cursor: default; }

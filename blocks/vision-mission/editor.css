@@ -1,0 +1,5 @@
+.editor-styles-wrapper .aradz-vision-mission { box-sizing: border-box; }
+.editor-styles-wrapper .aradz-vision-mission__image { height: 100%; }
+.editor-styles-wrapper .aradz-vision-mission__placeholder { min-height: 240px; }
+.editor-styles-wrapper .aradz-vision-mission__item { margin: 0; }
+.aradz-vision-mission__editor-actions { display: flex; flex-wrap: wrap; gap: 8px; }

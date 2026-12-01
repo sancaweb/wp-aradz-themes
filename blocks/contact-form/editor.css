@@ -1,0 +1,14 @@
+.aradz-contact-form-editor { padding: 34px 24px; background: linear-gradient( 180deg, #f6f0e8 0%, #fbf9f5 100% ); }
+.aradz-contact-form-editor__heading { max-width: 760px; margin: 0 auto 22px; text-align: center; }
+.aradz-contact-form-editor__heading span { color: #963d2c; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.aradz-contact-form-editor__heading h2 { margin: 10px 0; color: #111827; font: 700 38px/1.1 Georgia, serif; }
+.aradz-contact-form-editor__heading p { color: #526173; }
+.aradz-contact-form-editor__card { display: grid; grid-template-columns: minmax( 0, 1.25fr ) minmax( 220px, .75fr ); overflow: hidden; border: 1px solid #e9dfd4; border-radius: 20px; background: #fff; }
+.aradz-contact-form-editor__fields { display: grid; grid-template-columns: repeat( 2, minmax( 0, 1fr ) ); gap: 12px; padding: 22px; }
+.aradz-contact-form-editor__field, .aradz-contact-form-editor__captcha { min-height: 48px; padding: 14px; border: 1px solid #d9dce2; border-radius: 8px; color: #344054; font-size: 12px; }
+.aradz-contact-form-editor__field.is-full, .aradz-contact-form-editor__captcha.is-full { grid-column: 1 / -1; }
+.aradz-contact-form-editor__captcha { background: #f8f9fb; }
+.aradz-contact-form-editor__button { display: inline-flex; align-items: center; padding: 12px 18px; border-radius: 8px; background: #963d2c; color: #fff; font-size: 12px; }
+.aradz-contact-form-editor__media { min-height: 380px; margin: 0; background: #ece6de; }
+.aradz-contact-form-editor__image, .aradz-contact-form-editor__image.is-empty { display: grid; width: 100%; height: 100%; min-height: 380px; place-items: center; object-fit: cover; color: #715d4b; font-size: 13px; text-align: center; }
+@media ( max-width: 700px ) { .aradz-contact-form-editor__card { grid-template-columns: 1fr; } .aradz-contact-form-editor__media { order: -1; } .aradz-contact-form-editor__fields { grid-template-columns: 1fr; } .aradz-contact-form-editor__field.is-full, .aradz-contact-form-editor__captcha.is-full { grid-column: auto; } }

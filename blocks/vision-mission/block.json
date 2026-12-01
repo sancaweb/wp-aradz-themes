@@ -1,0 +1,38 @@
+{
+  "apiVersion": 2,
+  "name": "aradz/vision-mission",
+  "title": "Aradz Vision & Mission",
+  "category": "design",
+  "icon": "visibility",
+  "description": "An image section with editable company vision and mission points.",
+  "textdomain": "aradz-themes",
+  "editorScript": "file:./index.js",
+  "style": "file:./style.css",
+  "editorStyle": "file:./editor.css",
+  "attributes": {
+    "sectionId": { "type": "string", "default": "vision-mission" },
+    "imageId": { "type": "number", "default": 0 },
+    "imageUrl": { "type": "string", "default": "" },
+    "imageAlt": { "type": "string", "default": "" },
+    "imagePosition": { "type": "string", "default": "left" },
+    "background": { "type": "string", "default": "white" },
+    "visionTitle": { "type": "string", "default": "Our Vision" },
+    "visionText": { "type": "string", "default": "To become a leading Indonesian exporter of agricultural products, starting with spices, while promoting sustainability, farmer empowerment, and global trade partnerships." },
+    "missionTitle": { "type": "string", "default": "Our Mission" },
+    "missions": {
+      "type": "array",
+      "default": [
+        { "icon": "fa-seedling", "text": "Support local farmers and cooperatives by providing fair market access." },
+        { "icon": "fa-box", "text": "Deliver consistent, high-quality agricultural products worldwide." },
+        { "icon": "fa-globe", "text": "Build long-term partnerships with global buyers based on trust and reliability." },
+        { "icon": "fa-recycle", "text": "Promote sustainable and ethical agricultural practices." }
+      ]
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": false,
+    "multiple": true,
+    "customClassName": false
+  }
+}
