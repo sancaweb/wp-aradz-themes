@@ -11,7 +11,10 @@ function aradz_corporate_offices_default_attributes() {
 		'description' => 'Operating with head offices in Indonesia for direct origin sourcing and a trade hub in Singapore for seamless international transactions.',
 		'offices'     => array(
 			array(
-				'countryCode' => 'id',
+				'countryCode'  => 'id',
+				'flagImageId'  => 0,
+				'flagImageUrl' => '',
+				'flagImageAlt' => '',
 				'name'    => 'PT GARUDA AGRI INDONESIA',
 				'subtitle'=> 'Indonesian Head Office & Procurement',
 				'address' => 'Jl TB Simatupang No.36, Cilandak Barat, Cilandak, Jakarta Selatan, DKI Jakarta 12430, Indonesia',
@@ -21,7 +24,10 @@ function aradz_corporate_offices_default_attributes() {
 				'accent'  => 'red',
 			),
 			array(
-				'countryCode' => 'sg',
+				'countryCode'  => 'sg',
+				'flagImageId'  => 0,
+				'flagImageUrl' => '',
+				'flagImageAlt' => '',
 				'name'    => 'GMK ENTERPRISE PTE LTD',
 				'subtitle'=> 'Singapore International Trade Hub',
 				'address' => 'Blk 3025 Ubi Road 3, #02-115, Singapore 408653',
@@ -70,6 +76,16 @@ function aradz_sanitize_corporate_offices_attributes( $attributes ) {
 			$email = '';
 		}
 		$country_code = isset( $office['countryCode'] ) && is_scalar( $office['countryCode'] ) ? sanitize_key( (string) $office['countryCode'] ) : '';
+		$flag_image_id = isset( $office['flagImageId'] ) ? absint( $office['flagImageId'] ) : 0;
+		$flag_image_url = '';
+		if ( $flag_image_id && wp_attachment_is_image( $flag_image_id ) ) {
+			$flag_image_url = esc_url_raw( (string) wp_get_attachment_url( $flag_image_id ), array( 'http', 'https' ) );
+		} else {
+			$flag_image_id = 0;
+		}
+		$flag_image_alt = isset( $office['flagImageAlt'] ) && is_scalar( $office['flagImageAlt'] )
+			? sanitize_text_field( (string) $office['flagImageAlt'] )
+			: '';
 		if ( ! in_array( $country_code, array( 'id', 'sg' ), true ) ) {
 			$office_details = strtolower( implode( ' ', array_filter( array(
 				isset( $office['address'] ) && is_scalar( $office['address'] ) ? (string) $office['address'] : '',
@@ -81,7 +97,10 @@ function aradz_sanitize_corporate_offices_attributes( $attributes ) {
 				: ( false !== strpos( $office_details, 'singapore' ) || false !== strpos( $office_details, '+65' ) ? 'sg' : '' );
 		}
 		$values['offices'][] = array(
-			'countryCode' => $country_code,
+			'countryCode'  => $country_code,
+			'flagImageId'  => $flag_image_id,
+			'flagImageUrl' => $flag_image_url,
+			'flagImageAlt' => $flag_image_alt,
 			'name'     => isset( $office['name'] ) && is_scalar( $office['name'] ) ? sanitize_text_field( (string) $office['name'] ) : '',
 			'subtitle' => isset( $office['subtitle'] ) && is_scalar( $office['subtitle'] ) ? sanitize_text_field( (string) $office['subtitle'] ) : '',
 			'address'  => isset( $office['address'] ) && is_scalar( $office['address'] ) ? sanitize_textarea_field( (string) $office['address'] ) : '',
@@ -105,13 +124,42 @@ function aradz_corporate_office_accent_classes( $accent ) {
 	return isset( $classes[ $accent ] ) ? $classes[ $accent ] : $classes['red'];
 }
 
-function aradz_corporate_office_flag_markup( $country_code ) {
+function aradz_corporate_office_flag_markup( $country_code, $image_id = 0, $image_url = '', $image_alt = '' ) {
 	$country_names = array(
 		'id' => __( 'Indonesia', 'aradz-themes' ),
 		'sg' => __( 'Singapore', 'aradz-themes' ),
 	);
 	if ( ! isset( $country_names[ $country_code ] ) ) {
 		return '';
+	}
+	$accessible_label = '' !== $image_alt
+		? $image_alt
+		: sprintf( __( 'Flag of %s', 'aradz-themes' ), $country_names[ $country_code ] );
+
+	if ( $image_id && wp_attachment_is_image( $image_id ) ) {
+		$image = wp_get_attachment_image(
+			$image_id,
+			'thumbnail',
+			false,
+			array(
+				'class'    => 'aradz-office-flag aradz-office-flag--' . $country_code . ' aradz-office-flag--image',
+				'alt'      => $accessible_label,
+				'loading'  => 'lazy',
+				'decoding' => 'async',
+			)
+		);
+		if ( $image ) {
+			return $image;
+		}
+	}
+
+	if ( '' !== $image_url ) {
+		return sprintf(
+			'<img class="aradz-office-flag aradz-office-flag--%1$s aradz-office-flag--image" src="%2$s" alt="%3$s" width="36" height="24" loading="lazy" decoding="async">',
+			esc_attr( $country_code ),
+			esc_url( $image_url ),
+			esc_attr( $accessible_label )
+		);
 	}
 
 	$attributes = sprintf(
@@ -148,7 +196,7 @@ function aradz_render_corporate_offices( $attributes = array() ) {
 					$website_text = preg_replace( '#^https?://#i', '', $office['website'] );
 					$website_text = untrailingslashit( $website_text );
 					$phone_digits = preg_replace( '/\D+/', '', $office['phone'] );
-					$flag_markup  = aradz_corporate_office_flag_markup( $office['countryCode'] );
+					$flag_markup  = aradz_corporate_office_flag_markup( $office['countryCode'], $office['flagImageId'], $office['flagImageUrl'], $office['flagImageAlt'] );
 					?>
 					<article class="bg-white p-8 rounded-3xl border border-slate-200/80 shadow-md relative overflow-hidden">
 						<div class="w-2.5 h-full <?php echo esc_attr( $accent['bar'] ); ?> absolute left-0 top-0" aria-hidden="true"></div>

@@ -61,11 +61,6 @@ function filterCategory(category) {
     });
 }
 
-function handleFormSubmit(event) {
-    event.preventDefault();
-    alert('Thank you for your inquiry! Your request has been logged. (Programmer Note: Connect this form to your PHP mailer or web3forms script).');
-}
-
 document.querySelectorAll('a[data-filter-category]').forEach((element) => {
     element.addEventListener('click', () => filterCategory(element.dataset.filterCategory));
 });
@@ -83,9 +78,6 @@ document.querySelectorAll('[data-aradz-product-portfolio]').forEach((section) =>
     if (search) search.addEventListener('input', () => applyPortfolioFilters(section));
     applyPortfolioFilters(section);
 });
-
-const rfqForm = document.querySelector('#rfq form');
-if (rfqForm) rfqForm.addEventListener('submit', handleFormSubmit);
 
 const specDownloadButton = document.querySelector('[data-download-spec]');
 if (specDownloadButton) {

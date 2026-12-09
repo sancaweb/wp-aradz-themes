@@ -2,6 +2,8 @@
 	var createElement = element.createElement;
 	var Fragment = element.Fragment;
 	var InspectorControls = blockEditor.InspectorControls;
+	var MediaUpload = blockEditor.MediaUpload;
+	var MediaUploadCheck = blockEditor.MediaUploadCheck;
 	var useBlockProps = blockEditor.useBlockProps;
 	var PanelBody = components.PanelBody;
 	var TextControl = components.TextControl;
@@ -11,8 +13,8 @@
 	var __ = i18n.__;
 
 	var defaultOffices = [
-		{ countryCode: 'id', name: 'PT GARUDA AGRI INDONESIA', subtitle: 'Indonesian Head Office & Procurement', address: 'Jl TB Simatupang No.36, Cilandak Barat, Cilandak, Jakarta Selatan, DKI Jakarta 12430, Indonesia', website: 'https://www.garudaagriindonesia.id', email: 'sales@garudaagriindonesia.id', phone: '+62 814-0042-3432', accent: 'red' },
-		{ countryCode: 'sg', name: 'GMK ENTERPRISE PTE LTD', subtitle: 'Singapore International Trade Hub', address: 'Blk 3025 Ubi Road 3, #02-115, Singapore 408653', website: 'https://www.gmkepl.com', email: 'sales@gmkepl.com', phone: '+65 8933-1126', accent: 'amber' }
+		{ countryCode: 'id', flagImageId: 0, flagImageUrl: '', flagImageAlt: '', name: 'PT GARUDA AGRI INDONESIA', subtitle: 'Indonesian Head Office & Procurement', address: 'Jl TB Simatupang No.36, Cilandak Barat, Cilandak, Jakarta Selatan, DKI Jakarta 12430, Indonesia', website: 'https://www.garudaagriindonesia.id', email: 'sales@garudaagriindonesia.id', phone: '+62 814-0042-3432', accent: 'red' },
+		{ countryCode: 'sg', flagImageId: 0, flagImageUrl: '', flagImageAlt: '', name: 'GMK ENTERPRISE PTE LTD', subtitle: 'Singapore International Trade Hub', address: 'Blk 3025 Ubi Road 3, #02-115, Singapore 408653', website: 'https://www.gmkepl.com', email: 'sales@gmkepl.com', phone: '+65 8933-1126', accent: 'amber' }
 	];
 
 	var attributes = {
@@ -34,12 +36,14 @@
 	}
 
 	function updateOffice( offices, index, property, value, setAttributes ) {
+		var field = {};
+		field[ property ] = value;
+		updateOfficeValues( offices, index, field, setAttributes );
+	}
+
+	function updateOfficeValues( offices, index, values, setAttributes ) {
 		var updated = offices.slice();
-		updated[ index ] = Object.assign( {}, updated[ index ] || {}, ( function () {
-			var field = {};
-			field[ property ] = value;
-			return field;
-		} )() );
+		updated[ index ] = Object.assign( {}, updated[ index ] || {}, values );
 		setAttributes( { offices: updated } );
 	}
 
@@ -57,7 +61,16 @@
 		return '';
 	}
 
-	function officeFlagPreview( countryCode ) {
+	function officeFlagPreview( office ) {
+		var countryCode = officeCountryCode( office );
+		var countryNames = { id: __( 'Indonesia', 'aradz-themes' ), sg: __( 'Singapore', 'aradz-themes' ) };
+		if ( office && office.flagImageUrl ) {
+			return createElement( 'img', {
+				className: 'aradz-office-flag aradz-office-flag--' + ( countryCode || 'id' ) + ' aradz-office-flag--image',
+				src: office.flagImageUrl,
+				alt: office.flagImageAlt || ( countryNames[ countryCode ] ? __( 'Flag of ', 'aradz-themes' ) + countryNames[ countryCode ] : __( 'Office flag', 'aradz-themes' ) )
+			} );
+		}
 		if ( countryCode === 'id' ) {
 			return createElement( 'span', { className: 'aradz-office-flag aradz-office-flag--id', role: 'img', 'aria-label': __( 'Flag of Indonesia', 'aradz-themes' ) } );
 		}
@@ -68,6 +81,40 @@
 			);
 		}
 		return null;
+	}
+
+	function officeFlagImageControl( office, index, offices, setAttributes ) {
+		var current = office || {};
+		var countryCode = officeCountryCode( current );
+		var countryNames = { id: __( 'Indonesia', 'aradz-themes' ), sg: __( 'Singapore', 'aradz-themes' ) };
+		return createElement( Fragment, {},
+			createElement( 'p', { className: 'description' }, __( 'Optional: upload or select an image for this country flag. If no image is selected, the built-in flag is shown.', 'aradz-themes' ) ),
+			createElement( MediaUploadCheck, {}, createElement( MediaUpload, {
+				allowedTypes: [ 'image' ],
+				value: current.flagImageId || 0,
+				onSelect: function ( media ) {
+					updateOfficeValues( offices, index, {
+						flagImageId: media.id || 0,
+						flagImageUrl: media.url || '',
+						flagImageAlt: media.alt || media.alt_text || ( countryNames[ countryCode ] ? __( 'Flag of ', 'aradz-themes' ) + countryNames[ countryCode ] : '' )
+					}, setAttributes );
+				},
+				render: function ( mediaProps ) {
+					return createElement( Button, { variant: 'secondary', onClick: mediaProps.open }, current.flagImageUrl ? __( 'Replace flag image', 'aradz-themes' ) : __( 'Upload or select flag image', 'aradz-themes' ) );
+				}
+			} ) ),
+			current.flagImageUrl ? createElement( 'img', { className: 'aradz-office-flag-control__preview', src: current.flagImageUrl, alt: current.flagImageAlt || '' } ) : null,
+			current.flagImageId || current.flagImageUrl ? createElement( Button, {
+				variant: 'tertiary',
+				isDestructive: true,
+				onClick: function () { updateOfficeValues( offices, index, { flagImageId: 0, flagImageUrl: '', flagImageAlt: '' }, setAttributes ); }
+			}, __( 'Remove flag image', 'aradz-themes' ) ) : null,
+			current.flagImageUrl ? createElement( TextControl, {
+				label: __( 'Flag image alternative text', 'aradz-themes' ),
+				value: current.flagImageAlt || '',
+				onChange: function ( value ) { updateOffice( offices, index, 'flagImageAlt', value, setAttributes ); }
+			} ) : null
+		);
 	}
 
 	function officeField( office, index, offices, property, label, setAttributes, type ) {
@@ -113,6 +160,7 @@
 			],
 			onChange: function ( value ) { updateOffice( offices, index, 'countryCode', value, setAttributes ); }
 		} ),
+		officeFlagImageControl( item, index, offices, setAttributes ),
 			officeField( item, index, offices, 'name', __( 'Company name', 'aradz-themes' ), setAttributes ),
 			officeField( item, index, offices, 'subtitle', __( 'Office role / subtitle', 'aradz-themes' ), setAttributes ),
 			createElement( TextareaControl, { label: __( 'Address', 'aradz-themes' ), value: item.address || '', onChange: function ( value ) { updateOffice( offices, index, 'address', value, setAttributes ); } } ),
@@ -152,7 +200,7 @@
 					createElement( 'p', { className: 'description' }, __( 'Edit each office contact, change the accent color, or reorder the cards.', 'aradz-themes' ) ),
 					offices.map( function ( office, index ) { return officePanel( office, index, offices, props.setAttributes ); } ),
 					createElement( Button, { variant: 'primary', disabled: offices.length >= 12, onClick: function () {
-						props.setAttributes( { offices: offices.concat( [ { countryCode: '', name: '', subtitle: '', address: '', website: '', email: '', phone: '', accent: 'red' } ] ) } );
+						props.setAttributes( { offices: offices.concat( [ { countryCode: '', flagImageId: 0, flagImageUrl: '', flagImageAlt: '', name: '', subtitle: '', address: '', website: '', email: '', phone: '', accent: 'red' } ] ) } );
 					} }, __( 'Add office', 'aradz-themes' ) )
 				)
 			];
@@ -167,7 +215,7 @@
 					),
 					createElement( 'div', { className: 'aradz-office-editor-grid' }, offices.map( function ( office, index ) {
 						return createElement( 'article', { className: 'aradz-office-editor-card', key: 'preview-' + index },
-							createElement( 'span', { className: 'aradz-office-editor-flag' }, officeFlagPreview( officeCountryCode( office ) ) || __( 'No flag', 'aradz-themes' ) ),
+							createElement( 'span', { className: 'aradz-office-editor-flag' }, officeFlagPreview( office ) || __( 'No flag', 'aradz-themes' ) ),
 							createElement( 'div', {},
 								createElement( 'strong', {}, office.name || __( 'Company name', 'aradz-themes' ) ),
 								createElement( 'span', {}, office.subtitle || __( 'Office role / subtitle', 'aradz-themes' ) ),

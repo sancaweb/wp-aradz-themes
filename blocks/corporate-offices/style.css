@@ -12,6 +12,11 @@
 	vertical-align: middle;
 }
 
+.aradz-office-flag--image {
+	display: inline-block;
+	object-fit: cover;
+}
+
 .aradz-office-flag--id,
 .aradz-office-flag--sg {
 	background: linear-gradient( to bottom, #ed2939 0 50%, #fff 50% 100% );

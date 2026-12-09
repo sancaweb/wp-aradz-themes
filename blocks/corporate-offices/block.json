@@ -17,8 +17,8 @@
     "offices": {
       "type": "array",
       "default": [
-        { "countryCode": "id", "name": "PT GARUDA AGRI INDONESIA", "subtitle": "Indonesian Head Office & Procurement", "address": "Jl TB Simatupang No.36, Cilandak Barat, Cilandak, Jakarta Selatan, DKI Jakarta 12430, Indonesia", "website": "https://www.garudaagriindonesia.id", "email": "sales@garudaagriindonesia.id", "phone": "+62 814-0042-3432", "accent": "red" },
-        { "countryCode": "sg", "name": "GMK ENTERPRISE PTE LTD", "subtitle": "Singapore International Trade Hub", "address": "Blk 3025 Ubi Road 3, #02-115, Singapore 408653", "website": "https://www.gmkepl.com", "email": "sales@gmkepl.com", "phone": "+65 8933-1126", "accent": "amber" }
+        { "countryCode": "id", "flagImageId": 0, "flagImageUrl": "", "flagImageAlt": "", "name": "PT GARUDA AGRI INDONESIA", "subtitle": "Indonesian Head Office & Procurement", "address": "Jl TB Simatupang No.36, Cilandak Barat, Cilandak, Jakarta Selatan, DKI Jakarta 12430, Indonesia", "website": "https://www.garudaagriindonesia.id", "email": "sales@garudaagriindonesia.id", "phone": "+62 814-0042-3432", "accent": "red" },
+        { "countryCode": "sg", "flagImageId": 0, "flagImageUrl": "", "flagImageAlt": "", "name": "GMK ENTERPRISE PTE LTD", "subtitle": "Singapore International Trade Hub", "address": "Blk 3025 Ubi Road 3, #02-115, Singapore 408653", "website": "https://www.gmkepl.com", "email": "sales@gmkepl.com", "phone": "+65 8933-1126", "accent": "amber" }
       ]
     }
   },

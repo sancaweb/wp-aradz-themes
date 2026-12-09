@@ -6,6 +6,7 @@ require_once __DIR__ . '/inc/header-settings.php';
 require_once __DIR__ . '/inc/social-links.php';
 require_once __DIR__ . '/inc/rfq-settings.php';
 require_once __DIR__ . '/inc/contact-form-block.php';
+require_once __DIR__ . '/inc/rfq-form.php';
 require_once __DIR__ . '/inc/news.php';
 require_once __DIR__ . '/inc/menu-icons.php';
 require_once __DIR__ . '/inc/mobile-bottom-menu.php';

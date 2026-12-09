@@ -13,8 +13,23 @@ function aradz_contact_form_default_settings() {
 }
 
 function aradz_get_contact_form_settings() {
+	return aradz_get_shared_form_settings();
+}
+
+function aradz_get_shared_form_settings() {
 	$saved = get_option( 'aradz_contact_form_settings', array() );
 	return wp_parse_args( is_array( $saved ) ? $saved : array(), aradz_contact_form_default_settings() );
+}
+
+function aradz_shared_form_captcha_is_ready() {
+	$settings = aradz_get_shared_form_settings();
+	return '' !== $settings['recaptcha_site'] && '' !== $settings['recaptcha_secret'];
+}
+
+function aradz_enqueue_shared_recaptcha_script() {
+	if ( aradz_shared_form_captcha_is_ready() ) {
+		wp_enqueue_script( 'aradz-google-recaptcha-v2', 'https://www.google.com/recaptcha/api.js', array(), null, true );
+	}
 }
 
 function aradz_sanitize_contact_form_settings( $input ) {
@@ -60,7 +75,7 @@ add_action( 'admin_init', 'aradz_register_contact_form_settings' );
 
 function aradz_add_contact_form_settings_tab( $tabs ) {
 	$tabs['contact-form'] = array(
-		'label'           => __( 'Contact Form', 'aradz-themes' ),
+		'label'           => __( 'Contact & RFQ Forms', 'aradz-themes' ),
 		'render_callback' => 'aradz_render_contact_form_settings_tab',
 	);
 
@@ -72,14 +87,14 @@ function aradz_render_contact_form_settings_tab() {
 	$settings = aradz_get_contact_form_settings();
 	$ready    = '' !== $settings['recaptcha_site'] && '' !== $settings['recaptcha_secret'];
 	?>
-	<p><?php esc_html_e( 'Configure the contact form delivery address and Google reCAPTCHA v2 checkbox. The secret key is stored on the server and is never included in page markup.', 'aradz-themes' ); ?></p>
-	<div class="notice notice-<?php echo $ready ? 'success' : 'warning'; ?> inline"><p><?php echo $ready ? esc_html__( 'reCAPTCHA is configured.', 'aradz-themes' ) : esc_html__( 'The contact form will not accept submissions until both reCAPTCHA keys are saved.', 'aradz-themes' ); ?></p></div>
+	<p><?php esc_html_e( 'These Google reCAPTCHA v2 keys are shared by the Contact and Request Product Specs & Quotation forms. The secret key is stored on the server and never included in page markup.', 'aradz-themes' ); ?></p>
+	<div class="notice notice-<?php echo $ready ? 'success' : 'warning'; ?> inline"><p><?php echo $ready ? esc_html__( 'Shared reCAPTCHA is configured for both forms.', 'aradz-themes' ) : esc_html__( 'Neither form will accept submissions until both shared reCAPTCHA keys are saved.', 'aradz-themes' ); ?></p></div>
 	<form action="options.php" method="post">
 		<?php settings_fields( 'aradz_contact_form_settings_group' ); ?>
 		<table class="form-table" role="presentation"><tbody>
 			<tr>
 				<th scope="row"><label for="aradz-contact-recipient"><?php esc_html_e( 'Send messages to', 'aradz-themes' ); ?></label></th>
-				<td><input id="aradz-contact-recipient" class="regular-text" type="email" name="aradz_contact_form_settings[recipient_email]" value="<?php echo esc_attr( $settings['recipient_email'] ); ?>" required><p class="description"><?php esc_html_e( 'Defaults to the sales address used by the legacy contact form.', 'aradz-themes' ); ?></p></td>
+				<td><input id="aradz-contact-recipient" class="regular-text" type="email" name="aradz_contact_form_settings[recipient_email]" value="<?php echo esc_attr( $settings['recipient_email'] ); ?>" required><p class="description"><?php esc_html_e( 'Used by both Contact and RFQ inquiries.', 'aradz-themes' ); ?></p></td>
 			</tr>
 			<tr>
 				<th scope="row"><label for="aradz-contact-cc"><?php esc_html_e( 'Send a copy to', 'aradz-themes' ); ?></label></th>
@@ -97,7 +112,7 @@ function aradz_render_contact_form_settings_tab() {
 				</td>
 			</tr>
 		</tbody></table>
-		<?php submit_button( __( 'Save Contact Form Settings', 'aradz-themes' ) ); ?>
+		<?php submit_button( __( 'Save Form Settings', 'aradz-themes' ) ); ?>
 	</form>
 	<?php
 }
@@ -147,9 +162,11 @@ function aradz_contact_form_notice_markup() {
 }
 
 function aradz_render_contact_form_block( $attributes = array() ) {
-	$values   = aradz_sanitize_contact_form_attributes( $attributes );
-	$settings = aradz_get_contact_form_settings();
-	$ready    = '' !== $settings['recaptcha_site'] && '' !== $settings['recaptcha_secret'];
+	$values     = aradz_sanitize_contact_form_attributes( $attributes );
+	$settings   = aradz_get_shared_form_settings();
+	$header     = aradz_get_header_settings();
+	$brand_name = isset( $header['brand_name'] ) && is_scalar( $header['brand_name'] ) ? (string) $header['brand_name'] : '';
+	$ready      = '' !== $settings['recaptcha_site'] && '' !== $settings['recaptcha_secret'];
 	$image    = '';
 	if ( $values['imageId'] && wp_attachment_is_image( $values['imageId'] ) ) {
 		$image_alt = '' !== $values['imageAlt'] ? $values['imageAlt'] : (string) get_post_meta( $values['imageId'], '_wp_attachment_image_alt', true );
@@ -157,9 +174,7 @@ function aradz_render_contact_form_block( $attributes = array() ) {
 	} elseif ( '' !== $values['imageUrl'] ) {
 		$image = sprintf( '<img class="aradz-contact-form__image" src="%1$s" alt="%2$s" loading="lazy">', esc_url( $values['imageUrl'] ), esc_attr( $values['imageAlt'] ) );
 	}
-	if ( $ready ) {
-		wp_enqueue_script( 'aradz-google-recaptcha-v2', 'https://www.google.com/recaptcha/api.js', array(), null, true );
-	}
+	aradz_enqueue_shared_recaptcha_script();
 	$block_id = 'aradz-contact-' . wp_unique_id();
 	ob_start();
 	?>
@@ -184,11 +199,11 @@ function aradz_render_contact_form_block( $attributes = array() ) {
 						<div class="aradz-contact-form__field"><label for="<?php echo esc_attr( $block_id ); ?>-phone"><?php esc_html_e( 'Phone Number', 'aradz-themes' ); ?> <span aria-hidden="true">*</span></label><input id="<?php echo esc_attr( $block_id ); ?>-phone" type="tel" name="phone" autocomplete="tel" maxlength="40" required></div>
 						<div class="aradz-contact-form__field is-full"><label for="<?php echo esc_attr( $block_id ); ?>-subject"><?php esc_html_e( 'Subject', 'aradz-themes' ); ?></label><input id="<?php echo esc_attr( $block_id ); ?>-subject" type="text" name="subject" maxlength="200"></div>
 						<div class="aradz-contact-form__field is-full"><label for="<?php echo esc_attr( $block_id ); ?>-message"><?php esc_html_e( 'Message', 'aradz-themes' ); ?></label><textarea id="<?php echo esc_attr( $block_id ); ?>-message" name="message" rows="6" maxlength="10000"></textarea></div>
-						<?php if ( $ready ) : ?><div class="aradz-contact-form__captcha is-full"><div class="g-recaptcha" data-sitekey="<?php echo esc_attr( $settings['recaptcha_site'] ); ?>"></div></div><?php else : ?><p class="aradz-contact-form__setup is-full"><?php esc_html_e( 'Google reCAPTCHA keys must be added in Aradz Settings → Contact Form before this form can accept submissions.', 'aradz-themes' ); ?></p><?php endif; ?>
+						<?php if ( $ready ) : ?><div class="aradz-contact-form__captcha is-full"><div class="g-recaptcha" data-sitekey="<?php echo esc_attr( $settings['recaptcha_site'] ); ?>"></div></div><?php else : ?><p class="aradz-contact-form__setup is-full"><?php esc_html_e( 'Google reCAPTCHA keys must be added in Aradz Settings → Contact & RFQ Forms before this form can accept submissions.', 'aradz-themes' ); ?></p><?php endif; ?>
 						<div class="aradz-contact-form__submit is-full"><button type="submit" <?php disabled( ! $ready ); ?>><?php echo esc_html( $values['buttonText'] ); ?><span aria-hidden="true">→</span></button><small><?php esc_html_e( 'Your information is used only to respond to this inquiry.', 'aradz-themes' ); ?></small></div>
 					</form>
 				</div>
-				<?php if ( '' !== $image ) : ?><figure class="aradz-contact-form__media"><?php echo $image; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Generated by escaped WordPress attachment helpers or escaped image attributes. ?><figcaption><?php esc_html_e( 'Jakarta Head Office', 'aradz-themes' ); ?><span><?php esc_html_e( 'PT Garuda Agri Indonesia', 'aradz-themes' ); ?></span></figcaption></figure><?php endif; ?>
+				<?php if ( '' !== $image ) : ?><figure class="aradz-contact-form__media"><?php echo $image; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Generated by escaped WordPress attachment helpers or escaped image attributes. ?><figcaption><?php esc_html_e( 'Jakarta Head Office', 'aradz-themes' ); ?><?php if ( '' !== trim( $brand_name ) ) : ?><span><?php echo esc_html( $brand_name ); ?></span><?php endif; ?></figcaption></figure><?php endif; ?>
 			</div>
 		</div>
 	</section>
@@ -209,7 +224,7 @@ function aradz_contact_form_submission_redirect( $status, $redirect_to ) {
 	exit;
 }
 
-function aradz_contact_form_verify_recaptcha( $token, $secret ) {
+function aradz_verify_shared_recaptcha( $token, $secret ) {
 	$response = wp_remote_post(
 		'https://www.google.com/recaptcha/api/siteverify',
 		array(
@@ -257,12 +272,12 @@ function aradz_handle_contact_form_submission() {
 	if ( '' === $fields['name'] || '' === $fields['company'] || ! is_email( $fields['email'] ) || '' === $fields['phone'] ) {
 		aradz_contact_form_submission_redirect( 'invalid', $redirect_to );
 	}
-	$settings = aradz_get_contact_form_settings();
+	$settings = aradz_get_shared_form_settings();
 	if ( '' === $settings['recipient_email'] || '' === $settings['recaptcha_site'] || '' === $settings['recaptcha_secret'] ) {
 		aradz_contact_form_submission_redirect( 'setup', $redirect_to );
 	}
 	$token = aradz_contact_post_value( 'g-recaptcha-response', 4096 );
-	if ( '' === $token || ! aradz_contact_form_verify_recaptcha( $token, $settings['recaptcha_secret'] ) ) {
+	if ( '' === $token || ! aradz_verify_shared_recaptcha( $token, $settings['recaptcha_secret'] ) ) {
 		aradz_contact_form_submission_redirect( 'captcha', $redirect_to );
 	}
 	$subject     = '' !== $fields['subject'] ? $fields['subject'] : __( 'Website contact inquiry', 'aradz-themes' );
